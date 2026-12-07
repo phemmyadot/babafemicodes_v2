@@ -26,34 +26,34 @@ export function Sidebar({
       <div className="sidebar-header">Explorer</div>
 
       <div className="sidebar-section">
-        <div className="sidebar-section-header" onClick={onTogglePortfolio}>
+        <button type="button" className="sidebar-section-header" aria-expanded={portfolioExpanded} onClick={onTogglePortfolio}>
           <ChevronIcon open={portfolioExpanded} />
           {SITE_DOMAIN.toUpperCase()}
-        </div>
+        </button>
         {portfolioExpanded && FILE_IDS.map(id => (
-          <div
+          <button type="button"
             key={id}
             className={`sidebar-item ${activeFile === id ? 'active' : ''}`}
             onClick={() => onFileOpen(id)}
           >
             <span className="file-icon">{FILE_CONFIG[id].icon}</span>
             <span className="file-name">{FILE_CONFIG[id].name}</span>
-          </div>
+          </button>
         ))}
       </div>
 
       <div className="sidebar-section">
-        <div className="sidebar-section-header" onClick={onToggleAssets}>
+        <button type="button" className="sidebar-section-header" aria-expanded={assetsExpanded} onClick={onToggleAssets}>
           <ChevronIcon open={assetsExpanded} />
           ASSETS
-        </div>
+        </button>
         {assetsExpanded && (
           <>
             {resumeUrl && (
-              <div className="sidebar-item" onClick={() => window.open(resumeUrl, '_blank')}>
+              <a className="sidebar-item" href={resumeUrl} target="_blank" rel="noopener noreferrer">
                 <span className="file-icon">📎</span>
                 <span className="file-name">resume.pdf</span>
-              </div>
+              </a>
             )}
           </>
         )}

@@ -1,8 +1,8 @@
 "use client";
 
-import { DoorOpen, Home as HomeIcon, Layers, Mail, Rocket, Workflow } from "lucide-react";
+import { Award, User, DoorOpen, Download, Home as HomeIcon, Layers, Mail, Rocket, Workflow } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { type ArcadeData, type Mission, DISTRICTS, EXE_SESSION_KEY, EXE_SKIP_KEY, EXE_VISITED_KEY, PROFILE, SECTIONS, type SectionId } from "./data";
+import { type ArcadeData, type Mission, DISTRICTS, EXE_SESSION_KEY, EXE_SKIP_KEY, PROFILE, SECTIONS, type SectionId } from "./data";
 import { MissionDetail, ArcadeContext, useArcade, type Go } from "./ExeScreens";
 import { Skills } from "./SkillTree";
 import { Profile } from "./Lab";
@@ -383,9 +383,11 @@ function Terminal({ close }: { close: () => void }) {
 
 const BOTTOM_NAV: Array<{ id: SectionId; icon: ReactNode }> = [
   { id: "home", icon: <HomeIcon size={18} aria-hidden /> },
+  { id: "profile", icon: <User size={18} aria-hidden /> },
   { id: "skills", icon: <Workflow size={18} aria-hidden /> },
   { id: "missions", icon: <Rocket size={18} aria-hidden /> },
   { id: "career", icon: <Layers size={18} aria-hidden /> },
+  { id: "achievements", icon: <Award size={18} aria-hidden /> },
   { id: "comms", icon: <Mail size={18} aria-hidden /> },
 ];
 
@@ -431,8 +433,7 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
   // Same guard as missions: only head home if the hash still points inside a building.
   const closeInterior = () => {
     if (parseHash().section === "home") return;
-    // A scene can claim the exit (the Skill Tree walks its engineer out the door first).
-    if (window.dispatchEvent(new CustomEvent("exe-scene-exit", { cancelable: true }))) go("home");
+    go("home");
   };
 
   // Full-page scenes (not overlays): kept mounted while their exit animation plays.
@@ -464,40 +465,8 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
   }, [route.section, booting]);
   useEffect(() => () => ambient(null), []);
   const sceneDistrict = scene ? DISTRICTS.find((d) => d.id === scene.id) : undefined;
-  const [visited, setVisited] = useState<Set<string>>(new Set());
-  const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      setVisited(new Set(JSON.parse(localStorage.getItem(EXE_VISITED_KEY) ?? "[]")));
-    } catch {}
-  }, []);
-
-  useEffect(() => {
-    if (route.section === "home") return;
-    setVisited((prev) => (prev.has(route.section) ? prev : new Set(prev).add(route.section)));
-  }, [route.section]);
-  // Side effects live here, not in the updater above, so a StrictMode double-run cannot repeat them.
-  // The toast fires only when a visit completes the set, never when a finished set is restored.
-  const seenCount = useRef(0);
-  useEffect(() => {
-    if (visited.size === 0) return;
-    try {
-      localStorage.setItem(EXE_VISITED_KEY, JSON.stringify([...visited]));
-    } catch {}
-    if (seenCount.current > 0 && seenCount.current < DISTRICTS.length && visited.size === DISTRICTS.length) {
-      setToast("Achievement unlocked: World Explorer. Every district visited!");
-    }
-    seenCount.current = visited.size;
-  }, [visited]);
   // Footsteps queued for a scene must not outlive it.
   useEffect(() => () => sfx.stopWalk(), [route.section]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 4000);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   useEffect(() => {
     document.documentElement.classList.add("exe-html");
@@ -532,7 +501,7 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
     }
     const root: ParentNode | null = covered ? document.querySelector(".scene:not(.is-leaving)") : mainRef.current;
     root?.querySelector<HTMLElement>("[data-screen-title]")?.focus({ preventScroll: true });
-  }, [route.section, covered]);
+  }, [route.section, covered, scene?.id]);
 
   const screen: Record<SectionId, ReactNode> = {
     home: null,
@@ -547,7 +516,7 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
   return (
     <ArcadeContext.Provider value={data}>
     <div className="exe">
-      <a className="x-skip" href="#x-main">
+      <a className="x-skip" href="#x-main" inert={covered}>
         Skip to content
       </a>
       {booting && (
@@ -584,7 +553,7 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
         inert={covered}
         style={iris?.mode === "close" ? ({ transform: "scale(1.12)", transformOrigin: `${iris.x}px ${iris.y}px`, transition: "transform 430ms cubic-bezier(0.5, 0, 0.8, 0.4)" } as CSSProperties) : undefined}
       >
-        <GameWorld go={goWithLatch} visited={visited} active={!booting && route.section === "home"} />
+        <GameWorld go={goWithLatch} active={!booting && route.section === "home"} />
         <Dialog
           open={!!district && !SCENES.includes(district.id)}
           onClose={closeInterior}
@@ -615,9 +584,6 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
           aria-hidden
         />
       )}
-      <p className="x-toast" role="status">
-        {toast}
-      </p>
 
       {scene && sceneDistrict && (
         <section
@@ -632,9 +598,23 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
                 <DoorOpen size={20} aria-hidden />
               </button>
               <span className="x-interior-name">{sceneDistrict.name}</span>
+              <span className="x-interior-links">
+                {data.contact.resume && (
+                  <a className="x-btn x-btn-primary x-btn-sm" href={data.contact.resume} download aria-label="Download resume (PDF)">
+                    <Download size={14} aria-hidden /> <span className="x-hide-sm">Resume</span>
+                  </a>
+                )}
+              </span>
               <span className="x-interior-sound">
                 <SoundButton />
               </span>
+              <nav className="x-room-nav" aria-label="Rooms">
+                {SECTIONS.slice(1).map((s) => (
+                  <a key={s.id} href={`#/${s.id}`} aria-current={scene.id === s.id ? "page" : undefined}>
+                    {s.short}
+                  </a>
+                ))}
+              </nav>
             </div>
             <div className="x-main x-screen" key={scene.id}>
               {screen[scene.id]}
@@ -652,7 +632,7 @@ export function ExePortfolio({ data }: { data: ArcadeData }) {
           <span>Arcade Edition</span>
         </span>
         <span className="x-foot-group">
-          {otherEditions("/").map((e) => (
+          {otherEditions("/arcade").map((e) => (
             <a key={e.href} href={e.href}>
               {e.name}
               <span className="x-hide-sm"> edition</span>

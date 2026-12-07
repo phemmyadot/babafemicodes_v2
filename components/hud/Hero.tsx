@@ -189,9 +189,6 @@ export function Hero() {
           </motion.p>
 
           <motion.div initial="hidden" animate="show" custom={5} variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <HudButton variant="green" icon={<SquareTerminal size={14} />} onClick={openTerminal}>
-              Initialize Terminal
-            </HudButton>
             {settings.resumeUrl && (
               <HudButton variant="primary" icon={<Download size={14} />} href={settings.resumeUrl} download>
                 Download Resume
@@ -199,6 +196,9 @@ export function Hero() {
             )}
             <HudButton icon={<Crosshair size={14} />} onClick={() => goTo("systems")}>
               Inspect Projects
+            </HudButton>
+            <HudButton icon={<SquareTerminal size={14} />} onClick={openTerminal}>
+              Initialize Terminal
             </HudButton>
           </motion.div>
 

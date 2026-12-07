@@ -126,16 +126,6 @@ export function Radio() {
       window.location.hash = "/home";
     });
   };
-  const leaveRef = useRef(leave);
-  leaveRef.current = leave;
-  useEffect(() => {
-    const onExit = (e: Event) => {
-      e.preventDefault();
-      leaveRef.current();
-    };
-    window.addEventListener("exe-scene-exit", onExit);
-    return () => window.removeEventListener("exe-scene-exit", onExit);
-  }, []);
 
   /** Transmit: lock on, pulse, green blip; then hand the message to the visitor's mail app. */
   const transmit = (e: FormEvent<HTMLFormElement>) => {
@@ -335,6 +325,15 @@ export function Radio() {
           <button type="submit" className="x-btn x-btn-primary" disabled={busy}>
             {busy ? "Transmitting…" : "Transmit signal"}
           </button>
+          {/* on a phone the terminal covers the console dials, so the same links live here */}
+          <p className="rt-links">
+            {dials.map((d) => (
+              <a key={d.key} className="x-btn x-btn-sm" href={d.href} {...(d.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {d.label}
+                {d.ext && <span className="sr-only">(opens in a new tab)</span>}
+              </a>
+            ))}
+          </p>
           <p className={`rt-blip${phase === "ok" ? " is-ok" : ""}`} role="status">
             {phase === "ok" ? <><Check size={14} aria-hidden /> {delivered ? "Message sent. I will reply by email." : "Signal locked. Your mail app opened with the message ready; press send there to deliver it."}{!delivered && contact.email && <> No mail app? Write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.</>}</> : ""}
           </p>

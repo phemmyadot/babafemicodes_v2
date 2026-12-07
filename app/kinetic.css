@@ -2454,7 +2454,7 @@ html.kinetic-html {
 }
 
   .kinetic .hero-name {
- font-size: clamp(2.5rem, 12vw, 3.6rem); 
+ font-size: clamp(2rem, 10vw, 3.4rem); 
 }
 
   .kinetic .hero-name .line-2 {
@@ -2599,3 +2599,6 @@ html.kinetic-html {
 .kinetic .icon-16 { --od-icon-size: 16px; }
 .kinetic .icon-18 { --od-icon-size: 18px; }
 .kinetic .icon-20 { --od-icon-size: 20px; }
+
+.kinetic .entry-points { display: grid; gap: 6px; padding-left: 18px; list-style: disc; }
+.kinetic .entry-more summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }

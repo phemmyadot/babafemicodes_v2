@@ -16,13 +16,15 @@ export function MobileDrawer({ open, activeFile, resumeUrl, onFileOpen, onClose 
     <>
       <div className={`drawer-backdrop ${open ? 'open' : ''}`} onClick={onClose}/>
 
-      <div className={`sidebar-drawer ${open ? 'open' : ''}`}>
+      <div className={`sidebar-drawer ${open ? 'open' : ''}`} inert={!open}>
         <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span>Explorer</span>
-          <span
+          <button
+            type="button"
             onClick={onClose}
-            style={{ cursor: 'pointer', padding: '4px 8px', fontSize: 16, color: 'var(--text-muted)' }}
-          >✕</span>
+            aria-label="Close file explorer"
+            style={{ padding: '4px 8px', fontSize: 16, color: 'var(--text-muted)' }}
+          >✕</button>
         </div>
 
         <div className="sidebar-section">
@@ -31,14 +33,14 @@ export function MobileDrawer({ open, activeFile, resumeUrl, onFileOpen, onClose 
             {SITE_DOMAIN.toUpperCase()}
           </div>
           {FILE_IDS.map(id => (
-            <div
+            <button type="button"
               key={id}
               className={`sidebar-item ${activeFile === id ? 'active' : ''}`}
               onClick={() => onFileOpen(id)}
             >
               <span className="file-icon">{FILE_CONFIG[id].icon}</span>
               <span className="file-name">{FILE_CONFIG[id].name}</span>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -48,10 +50,10 @@ export function MobileDrawer({ open, activeFile, resumeUrl, onFileOpen, onClose 
               <ChevronIcon open />
               ASSETS
             </div>
-            <div className="sidebar-item" onClick={() => window.open(resumeUrl, '_blank')}>
+            <a className="sidebar-item" href={resumeUrl} target="_blank" rel="noopener noreferrer">
               <span className="file-icon">📎</span>
               <span className="file-name">resume.pdf</span>
-            </div>
+            </a>
           </div>
         )}
 

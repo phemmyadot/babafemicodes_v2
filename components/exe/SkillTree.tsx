@@ -397,17 +397,6 @@ export function Skills() {
       window.location.hash = "/home";
     });
   };
-  const leaveRef = useRef(leave);
-  leaveRef.current = leave;
-  // The top-bar door button and Escape ask the scene to leave; claim it so the walk-out plays first.
-  useEffect(() => {
-    const onExit = (e: Event) => {
-      e.preventDefault();
-      leaveRef.current();
-    };
-    window.addEventListener("exe-scene-exit", onExit);
-    return () => window.removeEventListener("exe-scene-exit", onExit);
-  }, []);
 
   const exit = (el: Element) => {
     const scene = el.closest<HTMLElement>(".scene");

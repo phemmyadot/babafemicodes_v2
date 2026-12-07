@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, Award, Download, ExternalLink, Mail, ShieldCheck, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons";
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
@@ -145,12 +146,13 @@ function MissionBody({ m, heading = true }: { m: Mission; heading?: boolean }) {
           <h2 className="x-h2">{m.title}</h2>
         </>
       )}
-      <Tags list={m.tech} />
+      <Tags list={m.tech.length > 6 ? [...m.tech.slice(0, 6), `+${m.tech.length - 6} more`] : m.tech} />
       <div className="x-mission-text">
+        {m.image && <Image className="x-shot" src={m.image} alt={`${m.title} screenshot`} width={800} height={450} />}
+        {m.achievement && <p className="x-achieve">{m.achievement}</p>}
         {m.briefing.split(/\n\s*\n/).map((t, i) => (
           <p key={i}>{t}</p>
         ))}
-        {m.achievement && <p className="x-achieve">{m.achievement}</p>}
         {m.implementation.length > 0 && (
           <div>
             <p className="x-label">Technical implementation</p>

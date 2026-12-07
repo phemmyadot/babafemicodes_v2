@@ -37,6 +37,7 @@ export function editionContent({ settings: s, metrics, projects, skills, experie
   const digits = (s.phone ?? "").replace(/\D/g, "");
   return {
     location: s.location ?? "",
+    avatar: s.avatarUrl ?? "",
     lede: lead(s.bio[0] ?? s.tagline ?? "", 220),
     contact: {
       email: s.email,
@@ -74,7 +75,7 @@ export function editionContent({ settings: s, metrics, projects, skills, experie
     experience: experience.map((e) => ({
       company: e.company,
       role: e.role,
-      description: e.highlights[0] ?? "",
+      highlights: e.highlights,
       tags: e.techStack.slice(0, 5),
     })),
     credentials: credentials

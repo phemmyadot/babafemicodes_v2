@@ -246,10 +246,11 @@ export function Profile() {
     })().catch(() => {});
   }, [boot, finish]);
 
+  // The profile shows at once; building the PC is opt-in.
   useEffect(() => {
-    assemble();
+    finish();
     return cancel;
-  }, [assemble]);
+  }, [finish]);
 
   const skip = finish;
 
@@ -284,17 +285,6 @@ export function Profile() {
       window.location.hash = "/home";
     })();
   };
-  const exitRef = useRef(exitLab);
-  exitRef.current = exitLab;
-  // The top-bar door button and Escape ask the scene to leave; claim it so the walk-out plays first.
-  useEffect(() => {
-    const onExit = (e: Event) => {
-      e.preventDefault();
-      exitRef.current();
-    };
-    window.addEventListener("exe-scene-exit", onExit);
-    return () => window.removeEventListener("exe-scene-exit", onExit);
-  }, []);
 
   // The room is scaled to fit; the board/monitor swap sizes once the PC is on.
   const k = vp.w ? Math.min(vp.w / ROOM_W, vp.h / ROOM_H) * ZOOM_OUT : 0.5;
@@ -578,7 +568,7 @@ export function Profile() {
           <span className="room-hud-actions">
             {done ? (
               <button type="button" className="x-btn x-btn-sm" onClick={assemble}>
-                <RotateCcw size={14} aria-hidden /> Rebuild PC
+                <RotateCcw size={14} aria-hidden /> Build the PC
               </button>
             ) : (
               <button type="button" className="x-btn x-btn-sm" onClick={skip}>

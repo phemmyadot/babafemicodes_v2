@@ -98,7 +98,8 @@ export function Tower({ selected }: { selected?: string }) {
   const n = career.length;
   const floorLine = (f: number) => (n - f + 1) * FLOOR_H - SLAB; // y of the surface you stand on; floor 0 is the lobby
   const TOTAL = (n + 1) * FLOOR_H;
-  const start = Math.max(1, career.findIndex((c) => c.id === selected) + 1);
+  const picked = career.findIndex((c) => c.id === selected);
+  const start = picked < 0 ? n : picked + 1; // no pick: open on the latest job (top floor)
 
   const [vp, setVp] = useState({ w: 0, h: 0 });
   const ro = useRef<ResizeObserver | null>(null);
@@ -190,7 +191,7 @@ export function Tower({ selected }: { selected?: string }) {
   /** Go to a floor: back to the car, ride, step out at the desk (floors) or stay in the car (lobby). */
   const goFloor = (f: number) => {
     seq(async ({ wait, walkTo, rideTo }) => {
-      setPanel(null);
+      setPanel(f || null); // the text is up at once; the ride plays behind it
       if (!inCar()) await walkTo(CAR.x);
       if (f !== curRef.current) {
         setDoors(false);
@@ -207,41 +208,20 @@ export function Tower({ selected }: { selected?: string }) {
       setStatus(`${label(f)} · walking to the desk`);
       await walkTo(STAND_X);
       place({ ...walkerRef.current!, facing: 1 });
-      setPanel(f);
       sfx.keys();
       setStatus(`${label(f)} · terminal open`);
     });
   };
 
-  // Entrance: through the lobby door, into the car, then up to the first job.
+  // Open on the chosen floor with its terminal showing; the ride is only for changing floors.
   useEffect(() => {
-    if (reduceMotion()) {
-      curRef.current = start;
-      setCarF(start);
-      setShown(start);
-      setDoors(true);
-      place({ x: STAND_X, y: floorLine(start), facing: 1, walking: false, dur: 0, riding: false, visible: true });
-      setPanel(start);
-      setStatus(`${label(start)} · terminal open`);
-      return;
-    }
-    seq(async ({ wait, walkTo }) => {
-      curRef.current = 0;
-      await wait(700);
-      setStatus("Entering the tower");
-      setExitDoor(true);
-      await wait(380);
-      place({ x: DOOR_X, y: floorLine(0), facing: -1, walking: false, dur: 0, riding: false, visible: false });
-      await wait(40);
-      place({ ...walkerRef.current!, visible: true });
-      await wait(260);
-      setDoors(true);
-      await walkTo(CAR.x);
-      setExitDoor(false);
-      place({ ...walkerRef.current!, facing: 1 });
-      await wait(250);
-      goFloor(start);
-    });
+    curRef.current = start;
+    setCarF(start);
+    setShown(start);
+    setDoors(true);
+    place({ x: STAND_X, y: floorLine(start), facing: 1, walking: false, dur: 0, riding: false, visible: true });
+    setPanel(start);
+    setStatus(`${label(start)} · terminal open`);
     return cancel;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -260,6 +240,7 @@ export function Tower({ selected }: { selected?: string }) {
   };
 
   const closePanel = () => {
+    document.querySelector<HTMLElement>(".ct-floor.is-here .ct-term")?.focus({ preventScroll: true });
     setPanel(null);
     setStatus(`${label(curRef.current)} · pick a floor`);
   };
@@ -304,10 +285,6 @@ export function Tower({ selected }: { selected?: string }) {
   const panelOpen = useRef(false);
   panelOpen.current = panel !== null;
   useEffect(() => {
-    const onExit = (e: Event) => {
-      e.preventDefault();
-      stepRef.current.leave();
-    };
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || document.querySelector("dialog[open]")) return;
       if (e.target instanceof Element && e.target.closest("input, textarea, select")) return;
@@ -320,10 +297,8 @@ export function Tower({ selected }: { selected?: string }) {
         if (next !== curRef.current) stepRef.current.goFloor(next);
       }
     };
-    window.addEventListener("exe-scene-exit", onExit);
     window.addEventListener("keydown", onKey, true);
     return () => {
-      window.removeEventListener("exe-scene-exit", onExit);
       window.removeEventListener("keydown", onKey, true);
     };
   }, [n]);
@@ -396,6 +371,7 @@ export function Tower({ selected }: { selected?: string }) {
                     <button
                       type="button"
                       className="ct-term"
+                      tabIndex={carF === f ? 0 : -1}
                       style={{ left: DESK.x + 10 }}
                       onClick={() => inspect(f)}
                       aria-label={`Inspect the terminal on floor ${f}: ${c.org}, ${c.role}`}

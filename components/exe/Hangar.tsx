@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ExternalLink, Rocket, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { GithubIcon } from "../ui/BrandIcons";
@@ -10,7 +11,7 @@ import { Player, Stars } from "./GameWorld";
 
 // Side-view hangar, in design units; the room scales to fit the screen (and follows the engineer on
 // phones). One rocket per mission stands on its own pad. The engineer walks to a rocket, a blueprint
-// hologram opens, and "Launch demo" sends it through a roof hatch before the project opens.
+// hologram opens, and "Launch rocket" sends it through a roof hatch, just for fun.
 const FLOOR = 640;
 const ROOM_H = FLOOR + 80;
 const ROOF = 44;
@@ -90,7 +91,6 @@ export function Hangar() {
   const [hatch, setHatch] = useState<number | null>(null);
   const [count, setCount] = useState(0);
   const [flash, setFlash] = useState(false);
-  const [blocked, setBlocked] = useState<{ title: string; url: string } | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
 
   const runId = useRef(0);
@@ -125,26 +125,14 @@ export function Hangar() {
     steps({ wait, walkTo }).catch(() => {});
   };
 
-  // Entrance: the door opens, the engineer steps in and waits by it.
+  // Open on the first (featured) mission's blueprint; a #/missions/<id> link has its own pop-up.
   useEffect(() => {
-    if (reduceMotion()) {
-      place({ x: ENTRY_X, facing: 1, walking: false, dur: 0, visible: true });
-      setStatus("Launch pad · pick a rocket");
-      return;
+    place({ x: ENTRY_X, facing: 1, walking: false, dur: 0, visible: true });
+    setStatus("Launch pad · pick a rocket");
+    if (n && !location.hash.split("/")[2]) {
+      setSel(0);
+      setPanel(0);
     }
-    seq(async ({ wait, walkTo }) => {
-      await wait(700);
-      setStatus("Engineer entering the launch pad");
-      setDoor(true);
-      await wait(380);
-      place({ x: DOOR_X, facing: 1, walking: false, dur: 0, visible: false });
-      await wait(40);
-      place({ ...walkerRef.current!, visible: true });
-      await wait(260);
-      await walkTo(ENTRY_X);
-      setDoor(false);
-      setStatus("Launch pad · pick a rocket");
-    });
     return cancel;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -157,7 +145,7 @@ export function Hangar() {
       place({ x: ENTRY_X, facing: 1, walking: false, dur: 0, visible: true });
       setDoor(false);
     }
-    setPanel(null);
+    setPanel(i);
     setSel(i);
     const m = missions[i];
     seq(async ({ walkTo }) => {
@@ -165,7 +153,6 @@ export function Hangar() {
       await walkTo(rocketX(i) - 84);
       place({ ...walkerRef.current!, facing: 1 });
       sfx.lock(); // heavy mechanical lock as the blueprint opens
-      setPanel(i);
       setStatus(`Mission ${m.code} · blueprint on screen`);
     });
   };
@@ -173,6 +160,7 @@ export function Hangar() {
   const closePanel = () => {
     if (busy) return;
     cancel();
+    document.querySelector<HTMLElement>(".hg-rocket.is-sel")?.focus({ preventScroll: true });
     setPanel(null);
     setSel(null);
     setStatus("Launch pad · pick a rocket");
@@ -194,23 +182,11 @@ export function Hangar() {
     }
   }, [panel, vp.w, vp.h]);
 
-  const openLink = (l: { title: string; url: string }) => {
-    const w = window.open(l.url, "_blank");
-    if (w) w.opener = null;
-    else setBlocked(l); // pop-up blocked: offer a real link instead
-  };
-
   const doLaunch = (i: number) => {
     if (busy) return;
     const m = missions[i];
-    const link = launchLink(m);
-    if (!link) return;
     setPanel(null);
-    setBlocked(null);
-    if (reduceMotion()) {
-      openLink(link);
-      return;
-    }
+    if (reduceMotion()) return;
     seq(async ({ wait, walkTo }) => {
       setStatus("Clearing the pad");
       setLaunch({ i, stage: "prep" }); // marks the pad busy
@@ -233,9 +209,8 @@ export function Hangar() {
       await wait(2300);
       setFlash(true); // thruster flash: whiteout
       await wait(300);
-      hush(3200); // cut to silence so the demo has the floor
+      hush(3200); // cut to silence after the roar
       setStatus(`${m.title} launched`);
-      openLink(link);
       setLaunch({ i, stage: "gone" });
       later(() => setFlash(false), 250);
       await wait(900);
@@ -274,17 +249,11 @@ export function Hangar() {
       window.location.hash = "/home";
     });
   };
-  const leaveRef = useRef(leave);
-  leaveRef.current = leave;
   const closeRef = useRef(closePanel);
   closeRef.current = closePanel;
   const panelOpen = useRef(false);
   panelOpen.current = panel !== null;
   useEffect(() => {
-    const onExit = (e: Event) => {
-      e.preventDefault();
-      leaveRef.current();
-    };
     // Escape closes an open blueprint first; a second Escape leaves.
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && panelOpen.current) {
@@ -292,10 +261,8 @@ export function Hangar() {
         closeRef.current();
       }
     };
-    window.addEventListener("exe-scene-exit", onExit);
     window.addEventListener("keydown", onKey, true);
     return () => {
-      window.removeEventListener("exe-scene-exit", onExit);
       window.removeEventListener("keydown", onKey, true);
     };
   }, []);
@@ -414,16 +381,18 @@ export function Hangar() {
             </header>
             {open.tech.length > 0 && (
               <ul className="hg-tags" aria-label="Tech stack">
-                {open.tech.map((t) => (
+                {open.tech.slice(0, 6).map((t) => (
                   <li key={t}>{t}</li>
                 ))}
+                {open.tech.length > 6 && <li>+{open.tech.length - 6} more</li>}
               </ul>
             )}
             <div className="hg-holo-body">
+              {open.image && <Image className="x-shot" src={open.image} alt={`${open.title} screenshot`} width={800} height={450} />}
+              {open.achievement && <p className="x-achieve">{open.achievement}</p>}
               {open.briefing.split(/\n\s*\n/).map((t, j) => (
                 <p key={j}>{t}</p>
               ))}
-              {open.achievement && <p className="x-achieve">{open.achievement}</p>}
               {open.implementation.length > 0 && (
                 <div>
                   <p className="x-label">Architecture</p>
@@ -436,17 +405,15 @@ export function Hangar() {
               )}
             </div>
             <div className="hg-holo-actions">
-              {primary && (
-                <button type="button" className="x-btn x-btn-primary x-btn-sm" onClick={() => doLaunch(panel)}>
-                  <Rocket size={14} aria-hidden /> {isSource(primary) ? "Launch source" : "Launch demo"}
-                </button>
-              )}
               {openLinks.map((l) => (
-                <a key={l.url} className="x-btn x-btn-sm" href={l.url} target="_blank" rel="noopener noreferrer">
+                <a key={l.url} className={`x-btn x-btn-sm${l === primary ? " x-btn-primary" : ""}`} href={l.url} target="_blank" rel="noopener noreferrer">
                   {isSource(l) ? <GithubIcon size={14} /> : <ExternalLink size={14} aria-hidden />} {l.title}
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               ))}
+              <button type="button" className="x-btn x-btn-sm" onClick={() => doLaunch(panel)}>
+                <Rocket size={14} aria-hidden /> Launch rocket
+              </button>
             </div>
           </section>
         )}
@@ -464,11 +431,6 @@ export function Hangar() {
           <span className="room-status" aria-live="polite">
             <b>{n}</b> {status || "Preparing the launch pad"}
           </span>
-          {blocked && (
-            <a className="x-btn x-btn-primary x-btn-sm" href={blocked.url} target="_blank" rel="noopener noreferrer">
-              Pop-up blocked. Open {blocked.title} <ExternalLink size={14} aria-hidden />
-            </a>
-          )}
         </div>
       </div>
     </>

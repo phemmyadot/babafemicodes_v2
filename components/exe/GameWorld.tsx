@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight, Download, LogIn, Mail } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { sfx } from "./audio";
-import { DISTRICTS, IDLE_TIPS, PROFILE, STATS, WORLD_W, type DistrictId } from "./data";
+import { DISTRICTS, IDLE_TIPS, PROFILE, STATS, TOUCH_TIPS, WORLD_W, type DistrictId } from "./data";
 import { Stat, useArcade, type Go } from "./ExeScreens";
 
 const STAGE_H = 600;
@@ -12,7 +12,6 @@ const SPAWN_X = 540;
 const MOBILE_SPAWN_X = 380;
 const WALK = 330;
 const AUTO_WALK = 900;
-const SHARDS = [760, 1240, 1680, 1760, 2160, 2580, 2620, 3060, 3470, 3520];
 
 /* ------------------------------------------------------------ backdrop */
 // Deterministic so server and client render the same skyline.
@@ -357,7 +356,7 @@ const ART: Record<DistrictId, ReactNode> = {
 
 /* ---------------------------------------------------------------- world */
 
-export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string>; active: boolean }) {
+export function GameWorld({ go, active }: { go: Go; active: boolean }) {
   const viewRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
@@ -367,7 +366,7 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
   const sunRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState<DistrictId | null>(null);
   const [tip, setTip] = useState(0);
-  const [got, setGot] = useState<number[]>([]);
+  const [tips, setTips] = useState(IDLE_TIPS);
   const activeRef = useRef(active);
   activeRef.current = active;
 
@@ -384,7 +383,6 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
     cam: 0,
     scale: 1,
     near: null as DistrictId | null,
-    got: new Set<number>(),
   });
 
   const enterNear = () => g.current.near && go(g.current.near);
@@ -394,7 +392,8 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
   };
 
   useEffect(() => {
-    const id = window.setInterval(() => setTip((t) => (t + 1) % IDLE_TIPS.length), 6000);
+    if (matchMedia("(pointer: coarse)").matches) setTips(TOUCH_TIPS);
+    const id = window.setInterval(() => setTip((t) => t + 1), 6000);
     return () => clearInterval(id);
   }, []);
 
@@ -468,12 +467,6 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
         if (n !== s.near) {
           s.near = n;
           setNear(n);
-        }
-        for (let i = 0; i < SHARDS.length; i++) {
-          if (!s.got.has(i) && Math.abs(s.x - SHARDS[i]) < 34) {
-            s.got.add(i);
-            setGot([...s.got]);
-          }
         }
 
         const st = stageRef.current;
@@ -600,7 +593,7 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
               type="button"
               className={`gw-bld gw-bld-${d.id} ${near === d.id ? "is-near" : ""}`}
               style={{ left: d.x, bottom: GROUND, width: d.w, "--c": d.color } as CSSProperties}
-              aria-label={`Enter ${d.name}${visited.has(d.id) ? " (visited)" : ""}`}
+              aria-label={`Enter ${d.name}`}
               onClick={(e) => {
                 // Keyboard activation goes straight in; a click walks there first.
                 if (e.detail === 0) go(d.id);
@@ -609,7 +602,6 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
             >
               <span className="gw-sign">
                 {d.name}
-                {visited.has(d.id) && <span className="gw-check"> ✓</span>}
               </span>
               {ART[d.id]}
             </button>
@@ -618,15 +610,6 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
             <Robot />
           </div>
 
-          {SHARDS.map((x, i) => (
-            <i
-              key={i}
-              className={`gw-shard ${got.includes(i) ? "is-got" : ""}`}
-              style={{ left: x - 10, bottom: GROUND + 70, "--i": i } as CSSProperties}
-              aria-hidden
-            />
-          ))}
-
           <div className="gw-drone" ref={droneRef} style={{ bottom: GROUND + 250 }}>
             <p className="gw-bubble" aria-hidden key={nearD?.id ?? `tip-${tip}`}>
               {nearD ? (
@@ -634,7 +617,7 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
                   <strong style={{ color: nearD.color }}>{nearD.name}.</strong> {hint} <kbd>Enter ↵</kbd>
                 </>
               ) : (
-                IDLE_TIPS[tip]
+                tips[tip % tips.length]
               )}
             </p>
             <Drone />
@@ -681,21 +664,9 @@ export function GameWorld({ go, visited, active }: { go: Go; visited: Set<string
             <strong style={{ color: nearD.color }}>{nearD.name}:</strong> {hint}
           </>
         ) : (
-          IDLE_TIPS[tip]
+          tips[tip % tips.length]
         )}
       </p>
-
-      <div className="gw-hud gw-progress" aria-label="Exploration progress">
-        <p>
-          Districts <strong>{visited.size}</strong>/{DISTRICTS.length}
-        </p>
-        <span className="gw-bar">
-          <span style={{ width: "100%", transform: `scaleX(${visited.size / DISTRICTS.length})` }} />
-        </span>
-        <p>
-          Shards <strong className="gw-shard-count">{got.length}</strong>/{SHARDS.length} ✦
-        </p>
-      </div>
 
       <p className="gw-hint x-hide-touch">
         <span>

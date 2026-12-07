@@ -1,4 +1,5 @@
 import { editionContent, type Art } from "@/lib/edition-content";
+import { OUTCOME_STATS } from "@/lib/stats";
 import type { Portfolio } from "@/lib/types";
 
 export const NAV = [
@@ -62,7 +63,7 @@ export interface StackGroup {
 export interface LogEntry {
   company: string;
   role: string;
-  description: string;
+  highlights: string[];
   tags: string[];
 }
 
@@ -89,7 +90,7 @@ const SHEET_ACCENTS = ["cobalt", "coral", "acid", "mint"] as const;
 const STACK_ACCENTS = ["blue", "coral", "acid", "mint"] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Electric's content, built from Sanity (see app/electric/page.tsx). */
+/** Electric's content, built from Sanity (see app/page.tsx). */
 export function buildElectricContent(portfolio: Portfolio) {
   const c = editionContent(portfolio);
   const SHEETS: Sheet[] = c.projects.map((p, i) => ({
@@ -126,7 +127,8 @@ export function buildElectricContent(portfolio: Portfolio) {
   return {
     LOCATION: c.location,
     LEDE: c.lede,
-    STATS: c.stats,
+    AVATAR: c.avatar,
+    STATS: OUTCOME_STATS.map((s) => ({ ...s, display: `${s.value}${s.suffix}` })),
     SHEETS,
     STACK: c.skills.map((g, i): StackGroup => ({ number: pad(i + 1), title: g.title, accent: STACK_ACCENTS[i % STACK_ACCENTS.length], skills: g.skills })),
     LOG: c.experience as LogEntry[],

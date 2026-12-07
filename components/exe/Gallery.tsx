@@ -128,26 +128,15 @@ export function Gallery() {
     steps({ wait, walkTo }).catch(() => {});
   };
 
-  // Entrance: the door opens, the engineer steps in and waits by it.
+  // Open on the first plaque so there is something to read without walking to it.
   useEffect(() => {
-    if (reduceMotion()) {
-      place({ x: ENTRY_X, facing: 1, walking: false, dur: 0, visible: true });
-      setStatus("Trophy Hall · pick a trophy or plaque");
-      return;
+    place({ x: ENTRY_X, facing: 1, walking: false, dur: 0, visible: true });
+    setStatus("Trophy Hall · pick a trophy or plaque");
+    if (nA || nC) {
+      const p: Pick = { kind: nA ? "ach" : "cert", i: 0 };
+      setSel(p);
+      setPanel(p);
     }
-    seq(async ({ wait, walkTo }) => {
-      await wait(700);
-      setStatus("Engineer entering the hall");
-      setDoor(true);
-      await wait(380);
-      place({ x: DOOR_X, facing: 1, walking: false, dur: 0, visible: false });
-      await wait(40);
-      place({ ...walkerRef.current!, visible: true });
-      await wait(260);
-      await walkTo(ENTRY_X);
-      setDoor(false);
-      setStatus("Trophy Hall · pick a trophy or plaque");
-    });
     return cancel;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -159,7 +148,7 @@ export function Gallery() {
       place({ x: ENTRY_X, facing: 1, walking: false, dur: 0, visible: true });
       setDoor(false);
     }
-    setPanel(null);
+    setPanel(p);
     setSel(p);
     seq(async ({ walkTo }) => {
       setStatus(`Walking to ${titleOf(p)}`);
@@ -167,12 +156,12 @@ export function Gallery() {
       place({ ...walkerRef.current!, facing: 1 });
       sfx.spotlight(); // whoosh and shimmer as the light comes down
       if (p.kind === "cert") sfx.glass();
-      setPanel(p);
       setStatus(`${titleOf(p)} · spotlight on`);
     });
   };
 
   const closePanel = () => {
+    document.querySelector<HTMLElement>(".gl-viewport .is-sel")?.focus({ preventScroll: true });
     cancel();
     setPanel(null);
     setSel(null);
@@ -214,10 +203,6 @@ export function Gallery() {
   const live = useRef({ leave, closePanel, pick, order, sel });
   live.current = { leave, closePanel, pick, order, sel };
   useEffect(() => {
-    const onExit = (e: Event) => {
-      e.preventDefault();
-      live.current.leave();
-    };
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || document.querySelector("dialog[open]")) return;
       if (e.target instanceof Element && e.target.closest("input, textarea, select")) return;
@@ -232,10 +217,8 @@ export function Gallery() {
         live.current.pick(o[next < 0 ? 0 : next]);
       }
     };
-    window.addEventListener("exe-scene-exit", onExit);
     window.addEventListener("keydown", onKey, true);
     return () => {
-      window.removeEventListener("exe-scene-exit", onExit);
       window.removeEventListener("keydown", onKey, true);
     };
   }, []);
@@ -349,6 +332,9 @@ export function Gallery() {
               <Fragment key={c.id}>
                 <span className="gl-ped" style={{ left: x - 60, top: FLOOR - PED_H, width: 120, height: PED_H }} aria-hidden>
                   <i />
+                </span>
+                <span className="gl-name" style={{ left: x - 72, top: FLOOR + 14 }} aria-hidden>
+                  {c.title}
                 </span>
                 <button
                   type="button"

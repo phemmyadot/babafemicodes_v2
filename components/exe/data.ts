@@ -1,6 +1,8 @@
 // Arcade edition content. Only facts from the approved brief and the existing Kinetic content —
 // no invented dates, awards or metrics. Optional fields render only when filled in.
 
+import { OUTCOME_STATS } from "@/lib/stats";
+
 export const EXE_SKIP_KEY = "exe-skip-intro";
 export const EXE_SESSION_KEY = "exe-booted";
 
@@ -27,12 +29,7 @@ export const PROFILE = {
   tagline: "Engineering digital experiences.",
 };
 
-export const STATS = [
-  { value: 8, suffix: "+", label: "Years shipping" },
-  { value: 10, suffix: "", label: "Teams on one design system" },
-  { value: 10, suffix: "k+", label: "Telemedicine users" },
-  { value: 40, suffix: "m", label: "iOS release (from ~5h)" },
-];
+export const STATS = OUTCOME_STATS;
 
 export type PartSlot = "cpu" | "gpu" | "ram" | "ssd" | "nic" | "npu";
 
@@ -56,6 +53,7 @@ export interface Mission {
   tech: string[];
   briefing: string;
   achievement?: string;
+  image?: string;
   implementation: string[];
   links: Array<{ title: string; url: string }>;
 }
@@ -71,7 +69,7 @@ export interface Stage {
   tech: string[];
 }
 
-/** Everything Arcade shows that lives in Sanity. Built in app/page.tsx, shared via context. */
+/** Everything Arcade shows that lives in Sanity. Built in app/arcade/page.tsx, shared via context. */
 export interface ArcadeData {
   missions: Mission[];
   skills: Array<{ id: string; title: string; skills: string[] }>;
@@ -97,11 +95,14 @@ export const DISTRICTS: Array<{ id: DistrictId; name: string; color: string; x: 
 ];
 
 export const WORLD_W = 3600;
-export const EXE_VISITED_KEY = "exe-visited";
 
 export const IDLE_TIPS = [
   "Use ← → (or A / D) to walk. Press Enter at a door to go inside.",
-  "Grab the data shards ✦ along the street as you walk!",
   "In a hurry? Tap any building, or use the menu up top.",
   "Power user? Try ⌘K / Ctrl+K, or ~ for the terminal.",
+];
+
+export const TOUCH_TIPS = [
+  "Hold the arrows to walk, then tap Enter at a door.",
+  "In a hurry? Tap any building, or use the menu below.",
 ];

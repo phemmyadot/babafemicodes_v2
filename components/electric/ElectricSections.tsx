@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import { RIBBON_A, RIBBON_B } from "./content";
 import { useContent } from "./ContentContext";
@@ -43,7 +44,7 @@ function Ribbon({
 }
 
 function Hero() {
-  const { CONTACT, LOCATION, LEDE, STATS } = useContent();
+  const { AVATAR, CONTACT, LOCATION, LEDE, STATS } = useContent();
   return (
     <section className="hero" id="top">
       <div className="wrap hero-inner">
@@ -87,6 +88,13 @@ function Hero() {
             </span>
           </div>
 
+          <p className="hero-alt">
+            <a className="text-link" href="/arcade">
+              Or play the arcade version
+              <ArrowIcon size={14} />
+            </a>
+          </p>
+
           <div className="hero-badges">
             <span className="sticker sticker-acid">Open to work</span>
             {LOCATION && <span className="sticker">{LOCATION}</span>}
@@ -100,7 +108,20 @@ function Hero() {
         </div>
 
         <div className="hero-art" aria-hidden="true">
-          <HeroPoster />
+          {AVATAR ? (
+            <Image
+              className="poster poster-photo"
+              src={`${AVATAR}?w=920&h=920&fit=crop&auto=format`}
+              alt=""
+              width={460}
+              height={460}
+              sizes="(max-width: 1120px) 420px, 460px"
+              loading="eager"
+              fetchPriority="high"
+            />
+          ) : (
+            <HeroPoster />
+          )}
           <span className="art-tag art-tag-a">
             Frontend
             <br />× mobile
@@ -271,7 +292,21 @@ function Log() {
                   <h3>{entry.company}</h3>
                   <span>{entry.role}</span>
                 </div>
-                <p>{entry.description}</p>
+                <ul className="log-points">
+                  {entry.highlights.slice(0, 3).map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                {entry.highlights.length > 3 && (
+                  <details className="log-more">
+                    <summary>{entry.highlights.length - 3} more from {entry.company}</summary>
+                    <ul className="log-points">
+                      {entry.highlights.slice(3).map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 <div className="chips">
                   {entry.tags.map((tag) => (
                     <span key={tag}>{tag}</span>

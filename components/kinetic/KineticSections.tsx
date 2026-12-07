@@ -499,7 +499,21 @@ export function Timeline() {
                   <h3>{entry.company}</h3>
                   <span className="entry-role">{entry.role}</span>
                 </div>
-                <p className="entry-desc">{entry.description}</p>
+                <ul className="entry-desc entry-points">
+                  {entry.highlights.slice(0, 3).map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                {entry.highlights.length > 3 && (
+                  <details className="entry-more">
+                    <summary>{entry.highlights.length - 3} more from {entry.company}</summary>
+                    <ul className="entry-desc entry-points">
+                      {entry.highlights.slice(3).map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 <div className="tags">
                   {entry.tags.map((tag) => (
                     <span className="tag" key={tag}>

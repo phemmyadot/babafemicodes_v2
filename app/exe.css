@@ -1222,7 +1222,7 @@ html:not([data-exe-boot="run"]) .exe-boot {
     bottom: 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--void) 94%, transparent);
     backdrop-filter: blur(12px);
@@ -1646,9 +1646,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
 .gw-bld.is-near .gw-sign {
   animation: gw-bounce 0.9s var(--ease) infinite;
 }
-.gw-check {
-  color: var(--ok);
-}
 
 /* building animations */
 .glow-pulse { animation: gw-glow 2.4s ease-in-out infinite; }
@@ -1735,19 +1732,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
 .bot-wave { transform-box: fill-box; transform-origin: 50% 100%; animation: gw-wavearm 1.2s ease-in-out infinite; }
 .npc-bot { animation: gw-hover 2.4s ease-in-out infinite; }
 
-.gw-shard {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(135deg, #fff, var(--cyan) 50%, var(--magenta));
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  filter: drop-shadow(0 0 8px var(--cyan));
-  animation: gw-float 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.2s);
-}
-.gw-shard.is-got {
-  animation: gw-collect 420ms var(--ease) forwards;
-}
 
 /* HUD */
 .gw-hud {
@@ -1790,36 +1774,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
   display: flex;
   gap: 8px;
   margin-top: 10px;
-}
-.gw-progress {
-  top: 16px;
-  right: 16px;
-  min-width: 190px;
-  font: 500 12px var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.gw-progress p {
-  margin: 0;
-}
-.gw-progress strong {
-  color: var(--yellow);
-  font-size: 15px;
-}
-.gw-bar {
-  display: block;
-  height: 8px;
-  margin: 6px 0 8px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-.gw-bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--cyan), var(--lime), var(--yellow), var(--orange), var(--magenta));
-  transform-origin: left;
-  transition: transform 600ms var(--ease);
 }
 .gw-hint {
   position: absolute;
@@ -1872,25 +1826,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
   padding-top: 24px;
 }
 
-.x-toast {
-  position: fixed;
-  z-index: 70;
-  left: 50%;
-  bottom: 24px;
-  margin: 0;
-  transform: translateX(-50%);
-  padding: 0;
-  pointer-events: none;
-}
-.x-toast:not(:empty) {
-  padding: 12px 18px;
-  border-radius: 12px;
-  background: linear-gradient(90deg, var(--magenta), var(--orange));
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--magenta) 50%, transparent);
-  animation: x-pop var(--med) var(--ease) both;
-}
 
 @keyframes gw-blimp { to { transform: translateX(calc(100vw + 520px)); } }
 @keyframes gw-flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: 0.6; } 95% { opacity: 1; } 96% { opacity: 0.75; } }
@@ -1914,7 +1849,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
 @keyframes gw-look { 0%, 40%, 100% { transform: translateX(0); } 50%, 70% { transform: translateX(-4px); } }
 @keyframes gw-pop { from { opacity: 0; transform: translateX(-50%) scale(0.85); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
 @keyframes gw-wavearm { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-35deg); } }
-@keyframes gw-collect { to { transform: translateY(-60px) scale(1.8); opacity: 0; } }
 
 @media (max-width: 760px) {
   .gw-card {
@@ -1926,14 +1860,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
   }
   .gw-role {
     font-size: 12px;
-  }
-  .gw-progress {
-    top: auto;
-    bottom: 84px;
-    right: 10px;
-    min-width: 0;
-    padding: 8px 10px;
-    font-size: 11px;
   }
   .gw-bubble {
     width: 180px;
@@ -1984,9 +1910,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
     background: var(--elevated) !important;
     color: var(--muted) !important;
     cursor: not-allowed;
-  }
-  .gw-progress {
-    bottom: 84px;
   }
 }
 
@@ -2502,19 +2425,6 @@ html:not([data-exe-boot="run"]) .exe-boot {
     height: 330px;
   }
   /* progress becomes a slim pill up top, clear of the player */
-  .exe .gw-progress {
-    top: 118px;
-    bottom: auto;
-    right: 8px;
-    display: flex;
-    gap: 10px;
-    padding: 5px 10px;
-    border-radius: 99px;
-    font-size: 11px;
-  }
-  .gw-progress .gw-bar {
-    display: none;
-  }
 }
 
 /* achievement cards end in a game button, pinned to the bottom so rows line up */
@@ -6459,3 +6369,32 @@ html:not([data-exe-boot="run"]) .exe-boot {
   flex-wrap: wrap;
   gap: 4px 16px;
 }
+
+.x-interior-links {
+  display: flex;
+  gap: 8px;
+}
+.rt-links {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .rt-links { display: flex; }
+}
+
+/* room-to-room navigation inside a scene */
+.scene .x-interior-bar { flex-wrap: wrap; }
+.x-room-nav { display: flex; width: 100%; gap: 4px; justify-content: center; }
+.x-room-nav a { padding: 6px 12px; border-radius: 8px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.x-room-nav a[aria-current="page"] { background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+@media (max-width: 760px) { .x-room-nav { gap: 0; } .x-room-nav a { flex: 1; padding: 8px 0; text-align: center; font-size: 12px; } }
+
+.x-shot { width: 100%; height: auto; border-radius: 8px; }
+.gl-name { position: absolute; z-index: 3; width: 144px; text-align: center; font: 600 14px / 1.25 var(--mono); color: #e6ecff; }
+
+/* bigger hit areas for the small in-world controls */
+.ct-term::after, .gl-plaque::after, .gl-trophy::after, .hg-rocket::after { content: ""; position: absolute; inset: -10px; }
+.x-foot a { display: inline-block; min-width: 24px; padding: 6px 0; }
+.boot-check { min-height: 32px; }

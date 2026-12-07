@@ -5,8 +5,6 @@ import { Activity } from "lucide-react";
 import { hasSection, useHud } from "../hud-context";
 import { Panel } from "../ui/Panel";
 import { SectionHeader } from "../ui/SectionHeader";
-import { Sparkline } from "../ui/Sparkline";
-import { StatusDot } from "../ui/StatusDot";
 
 const COLORS = ["#00f0ff", "#00ff66", "#00f0ff", "#ffb000"];
 
@@ -20,12 +18,7 @@ export function TelemetryBar() {
       <SectionHeader
         index="01"
         code="core telemetry"
-        title="Live Metrics"
-        meta={
-          <span className="inline-flex items-center gap-2">
-            <StatusDot /> stream: sanity cms · {data.metrics.length} channels
-          </span>
-        }
+        title="Key Metrics"
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -44,7 +37,6 @@ export function TelemetryBar() {
                     <Activity size={12} style={{ color: COLORS[i % COLORS.length] }} />
                     CH-{String(i + 1).padStart(2, "0")}
                   </span>
-                  <span>{m.signal}</span>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span
@@ -57,9 +49,6 @@ export function TelemetryBar() {
                 </div>
                 <p className="mt-2 font-display text-base font-medium uppercase tracking-wide text-white">{m.label}</p>
                 {m.detail && <p className="mt-1 font-mono text-[11px] text-fog">{m.detail}</p>}
-                <div className="mt-auto h-14 pt-5">
-                  <Sparkline signal={m.signal} color={COLORS[i % COLORS.length]} interval={800 + i * 170} />
-                </div>
               </div>
             </Panel>
           </motion.div>

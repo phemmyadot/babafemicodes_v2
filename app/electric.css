@@ -104,7 +104,7 @@ html.electric-html body{
 .electric .skip{
   position: fixed; top: 10px; left: 10px; z-index: 1001;
   padding: 10px 16px; background: var(--ink); color: var(--paper);
-  font-family: var(--e-font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   transform: translateY(-180%);
 }
 .electric .skip:focus-visible{ transform: none; }
@@ -125,6 +125,9 @@ html.electric-html body{
 .electric .curtain-bars i:nth-child(1){ background: var(--cobalt); }
 .electric .curtain-bars i:nth-child(2){ background: var(--coral); }
 .electric .curtain-bars i:nth-child(3){ background: var(--mint); }
+.electric .hero-alt{ margin-top: 14px; }
+.electric .hero-alt a{ display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; text-decoration: underline; text-underline-offset: 6px; }
+.electric .poster-photo{ display: block; height: auto; aspect-ratio: 1; object-fit: cover; }
 @keyframes e-curtainUp{
   from { transform: translateY(0); }
   to { transform: translateY(-101%); }
@@ -155,12 +158,12 @@ html.electric-html body{
   transition: transform 0.25s ease;
 }
 .electric .brand:hover .brand-mark{ transform: rotate(-6deg); }
-.electric .brand-text{ font-family: var(--e-font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.electric .brand-text{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 .electric .nav{ display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .electric .nav a{
   position: relative; display: inline-flex; align-items: center;
   min-height: 44px; padding: 0 13px;
-  font-family: var(--e-font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
 }
 .electric .nav a::after{
   content: ""; position: absolute; left: 13px; right: 13px; bottom: 9px; height: 3px;
@@ -175,7 +178,7 @@ html.electric-html body{
 .electric .bar-chip{
   display: inline-flex; align-items: center;
   padding: 7px 10px; border: 2px solid var(--ink); background: var(--acid);
-  font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   transform: rotate(-2deg);
 }
 .electric .menu{
@@ -212,11 +215,11 @@ html.electric-html body{
   transition: color 0.18s ease;
 }
 .electric .drawer nav a:hover{ color: var(--acid); }
-.electric .drawer nav a i{ font-family: var(--e-font-mono); font-style: normal; font-size: 10px; letter-spacing: 0.12em; color: var(--acid); }
+.electric .drawer nav a i{ font-family: var(--e-font-mono); font-style: normal; font-size: 12px; letter-spacing: 0.12em; color: var(--acid); }
 .electric .drawer-foot{ display: grid; gap: 14px; margin-top: auto; }
 .electric .drawer-foot .btn{ width: 100%; }
 .electric .drawer-link{
-  font-family: var(--e-font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   border-bottom: 1px solid rgba(242, 243, 249, 0.3); padding-bottom: 4px; justify-self: start;
 }
 .electric .drawer-link:hover{ color: var(--acid); }
@@ -225,7 +228,7 @@ html.electric-html body{
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 50px; padding: 12px 20px;
   border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
-  font-family: var(--e-font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
   box-shadow: 4px 4px 0 var(--ink);
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
@@ -245,7 +248,7 @@ html.electric-html body{
 .electric .text-link{
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px;
-  font-family: var(--e-font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   border-bottom: 2px solid var(--ink);
 }
 .electric .text-link:hover{ background: var(--acid); }
@@ -264,7 +267,7 @@ html.electric-html body{
 }
 .electric .eyebrow{
   display: inline-flex; align-items: center; gap: 9px;
-  font-family: var(--e-font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
   color: #E3E5FF;
 }
 .electric .eyebrow-dot{ width: 8px; height: 8px; background: var(--acid); border-radius: 50%; }
@@ -287,7 +290,7 @@ html.electric-html body{
 }
 .electric .hero-role{
   margin-top: 22px;
-  font-family: var(--e-font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
   line-height: 1.9; color: #E3E5FF;
 }
 .electric .hero-role em{ font-family: var(--e-font-serif); font-style: italic; font-size: 20px; letter-spacing: 0.01em; text-transform: none; color: var(--acid); }
@@ -299,7 +302,7 @@ html.electric-html body{
   display: inline-flex; align-items: center;
   padding: 7px 10px;
   border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
-  font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.09em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
   box-shadow: 3px 3px 0 var(--ink);
   transform: rotate(-2deg);
 }
@@ -313,7 +316,7 @@ html.electric-html body{
   position: absolute;
   padding: 5px 8px;
   background: var(--acid); color: var(--ink); border: 2px solid var(--ink);
-  font-family: var(--e-font-mono); font-size: 8px; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase;
   box-shadow: 3px 3px 0 var(--ink);
 }
 .electric .art-tag-a{ top: 14px; left: -12px; transform: rotate(-7deg); animation:e-bob 5s ease-in-out infinite; }
@@ -346,10 +349,10 @@ html.electric-html body{
   font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1; letter-spacing: -0.03em;
   color: var(--acid); font-variant-numeric: tabular-nums;
 }
-.electric .stat-lbl{ display: block; margin-top: 8px; font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9CBD6; }
+.electric .stat-lbl{ display: block; margin-top: 8px; font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9CBD6; }
 .electric .work, .electric .stack, .electric .log, .electric .contact{ position: relative; padding-block: clamp(56px, 8vw, 108px); }
 .electric .section-head{ max-width: 940px; }
-.electric .sec-index{ font-family: var(--e-font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cobalt); }
+.electric .sec-index{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cobalt); }
 .electric .sec-index::before{ content: ""; display: inline-block; width: 22px; height: 2px; background: currentColor; vertical-align: middle; margin-right: 9px; }
 .electric .section-head h2{
   margin-top: 14px;
@@ -363,16 +366,13 @@ html.electric-html body{
 .electric .sheet{
   --line: var(--ink);
   --soft: #2B2C34;
-  position: sticky; top: 88px;
+  position: relative;
   display: grid; gap: 14px;
   padding: clamp(18px, 2.4vw, 28px);
   border: 2px solid var(--ink);
   box-shadow: 8px 8px 0 rgba(16, 16, 20, 0.16);
   color: var(--ink);
 }
-.electric .sheet:nth-child(2){ top: 100px; }
-.electric .sheet:nth-child(3){ top: 112px; }
-.electric .sheet:nth-child(4){ top: 124px; }
 .electric .sheet-cobalt{ background: var(--cobalt); color: var(--paper); --line: var(--paper); --soft: #E1E3FF; }
 .electric .sheet-cobalt :focus-visible{ outline-color: var(--acid); }
 .electric .sheet-coral{ background: var(--coral); }
@@ -381,7 +381,7 @@ html.electric-html body{
 .electric .sheet-top{
   display: flex; align-items: center; gap: 14px;
   padding-bottom: 10px; border-bottom: 2px solid var(--line);
-  font-family: var(--e-font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
 }
 .electric .sheet-top span:nth-child(2){ margin-left: auto; }
 .electric .sheet-star{ font-size: 17px; line-height: 1; }
@@ -393,12 +393,12 @@ html.electric-html body{
   margin-top: 12px; padding-left: 10px; border-left: 4px solid currentColor;
   font-family: var(--e-font-display); font-weight: 700; font-size: clamp(1.05rem, 1.8vw, 1.35rem);
 }
-.electric .sheet-metric span{ font-family: var(--e-font-mono); font-size: 8.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+.electric .sheet-metric span{ font-family: var(--e-font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
 .electric .sheet-desc{ margin-top: 12px; max-width: 44ch; font-size: 14px; line-height: 1.6; }
 .electric .chips{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .electric .chips span{
   padding: 4px 9px; border: 1.5px solid currentColor; border-radius: 999px;
-  font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
 }
 .electric .sheet-copy .btn{ margin-top: 18px; }
 .electric .sheet-open{ min-height: 46px; }
@@ -414,13 +414,13 @@ html.electric-html body{
 .electric .visual-tag{
   position: absolute; top: 8px; left: 8px;
   padding: 3px 7px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
-  font-family: var(--e-font-mono); font-size: 7.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .electric .visual-tag.end{ top: auto; left: auto; right: 8px; bottom: 8px; }
 .electric .sheet-foot{
   display: flex; justify-content: space-between; gap: 12px;
   padding-top: 10px; border-top: 2px solid var(--line);
-  font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft);
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft);
 }
 .electric .ecg-scroll{ animation:e-ecgDrift 3.2s ease-in-out infinite alternate; }
 @keyframes e-ecgDrift{ from { transform: translateX(0); } to { transform: translateX(-8px); } }
@@ -457,7 +457,7 @@ html.electric-html body{
 .electric .stack-coral{ background: var(--coral); }
 .electric .stack-acid{ background: var(--acid); }
 .electric .stack-mint{ background: var(--paper); }
-.electric .stack-num{ font-family: var(--e-font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.electric .stack-num{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 .electric .stack-card h3{ margin-top: 10px; font-weight: 800; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
 .electric .stack-card .chips span{ border-color: currentColor; }
 .electric .stack-spin{
@@ -482,8 +482,14 @@ html.electric-html body{
 @supports (-webkit-text-stroke: 1px #000){.electric .log-num{ color: transparent; -webkit-text-stroke: 2px var(--acid); }}
 .electric .log-head{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
 .electric .log-head h3{ font-weight: 800; font-size: clamp(1.35rem, 2.4vw, 1.9rem); letter-spacing: -0.02em; text-transform: uppercase; }
-.electric .log-head span{ font-family: var(--e-font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acid); }
-.electric .log-main p{ max-width: 68ch; margin-top: 8px; font-size: 14px; line-height: 1.6; color: #C9CBD6; }
+.electric .log-head span{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acid); }
+.electric .log-points{ display: grid; gap: 6px; max-width: 68ch; margin-top: 10px; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.6; color: #C9CBD6; }
+.electric .log-points li::marker{ color: var(--acid); }
+.electric .log-more summary{ display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-family: var(--e-font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--acid); }
+.electric .log-more summary::before{ content: "+"; font-size: 16px; }
+.electric .log-more[open] summary::before{ content: "\2212"; }
+.electric .log-more .log-points{ margin-top: 0; }
+.electric .log-more + .chips{ margin-top: 4px; }
 .electric .log .chips span{ border-color: rgba(242, 243, 249, 0.55); }
 .electric .creds{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
 .electric .cred{
@@ -499,10 +505,10 @@ html.electric-html body{
   font-size: 15px; font-weight: 700;
 }
 .electric .cred-top h3{ font-weight: 700; font-size: 1rem; line-height: 1.2; text-transform: uppercase; letter-spacing: -0.01em; }
-.electric .cred-top p{ margin-top: 5px; font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #53545E; }
+.electric .cred-top p{ margin-top: 5px; font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #53545E; }
 .electric .cred-link{
   display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--e-font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   border-bottom: 2px solid var(--ink); padding-bottom: 2px;
 }
 .electric .cred-link:hover{ color: var(--cobalt); border-color: var(--cobalt); }
@@ -518,7 +524,7 @@ html.electric-html body{
   padding: 13px 0; border-bottom: 2px solid var(--ink);
 }
 .electric .contact-item:first-child{ border-top: 2px solid var(--ink); }
-.electric .contact-lbl{ display: block; font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.electric .contact-lbl{ display: block; font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 .electric .contact-val{ display: inline-block; margin-top: 2px; font-family: var(--e-font-display); font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.55rem); letter-spacing: -0.02em; }
 .electric .contact-val:hover{ background: var(--acid); }
 .electric .copy{
@@ -540,7 +546,7 @@ html.electric-html body{
 .electric .footer{ background: var(--ink); color: #C9CBD6; border-top: 2px solid var(--ink); padding-block: 22px; }
 .electric .footer-inner{
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-  font-family: var(--e-font-mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
 }
 .electric .footer-links{ display: flex; flex-wrap: wrap; gap: 18px; }
 .electric .footer-links a{ min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid transparent; }
@@ -572,7 +578,7 @@ html.electric-html body{
 .electric .dossier-coral .dossier-top{ background: var(--coral); }
 .electric .dossier-acid .dossier-top{ background: var(--acid); }
 .electric .dossier-mint .dossier-top{ background: var(--mint); }
-.electric .dossier-kicker{ font-family: var(--e-font-mono); font-size: 8.5px; letter-spacing: 0.13em; text-transform: uppercase; }
+.electric .dossier-kicker{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase; }
 .electric .dossier-top h2{ margin-top: 6px; font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.03em; text-transform: uppercase; }
 .electric .dossier-cobalt .dossier-close{ border-color: var(--paper); background: transparent; color: var(--paper); }
 .electric .dossier-close{
@@ -588,7 +594,7 @@ html.electric-html body{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
   margin: 0 0 20px; padding-bottom: 16px; border-bottom: 2px solid var(--ink);
 }
-.electric .meta-grid dt{ font-family: var(--e-font-mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: #53545E; }
+.electric .meta-grid dt{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #53545E; }
 .electric .meta-grid dd{ margin: 4px 0 0; font-size: 13px; line-height: 1.5; }
 .electric .dossier-body h3{ font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: -0.01em; }
 .electric .detail-list{ display: grid; gap: 10px; margin: 12px 0 20px; }
@@ -602,14 +608,14 @@ html.electric-html body{
   padding: 14px; border: 2px solid var(--ink); background: var(--acid);
   font-size: 13.5px; line-height: 1.6;
 }
-.electric .outcome span{ font-family: var(--e-font-mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; }
+.electric .outcome span{ font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 .electric .live{
   position: fixed; left: 50%; bottom: 20px; z-index: 500;
   transform: translate(-50%, 16px);
   max-width: min(540px, calc(100vw - 32px));
   padding: 12px 18px;
   border: 2px solid var(--acid); background: var(--ink); color: var(--paper);
-  font-family: var(--e-font-mono); font-size: 10.5px; line-height: 1.5;
+  font-family: var(--e-font-mono); font-size: 12px; line-height: 1.5;
   opacity: 0; pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
   text-align: center;
@@ -636,7 +642,7 @@ html.electric-html body{
   position: absolute; left: 20px; top: 20px;
   padding: 2px 6px;
   background: var(--acid); color: var(--ink); border: 2px solid var(--ink);
-  font-family: var(--e-font-mono); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--e-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
   opacity: 0; transform: scale(0.8); transform-origin: left top;
   transition: opacity 0.18s ease, transform 0.18s ease;
   white-space: nowrap;
@@ -651,7 +657,7 @@ html.electric-html.has-cursor dialog[open], html.electric-html.has-cursor dialog
 @media (max-width: 1120px){.electric .hero-inner{ grid-template-columns: minmax(0, 1fr); min-height: auto; }
 .electric .hero-art{ justify-self: start; max-width: 420px; margin-top: 8px; }
 .electric .bar-chip{ display: none; }}
-@media (max-width: 980px){.electric .sheet{ position: static; top: auto; }
+@media (max-width: 980px){
 .electric .sheets{ gap: 20px; }
 .electric .sheet-grid{ grid-template-columns: minmax(0, 1fr); }
 .electric .sheet-visual{ height: clamp(220px, 42vw, 300px); }
@@ -684,7 +690,7 @@ html.electric-html.has-cursor dialog[open], html.electric-html.has-cursor dialog
 .electric .hero-cta .magnetic{ width: 100%; }
 .electric .hero-cta .btn{ width: 100%; }
 .electric .hero-badges{ gap: 6px; }
-.electric .sticker{ font-size: 8px; }
+.electric .sticker{ font-size: 12px; }
 .electric .contact-item{ align-items: flex-start; }
 .electric .contact-val{ overflow-wrap: anywhere; }
 .electric .footer-inner{ flex-direction: column; align-items: flex-start; }
