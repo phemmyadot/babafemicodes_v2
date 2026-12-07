@@ -65,7 +65,7 @@ export function Drawer() {
       <div className="drawer-foot">
         <a className="btn btn-primary" href={CONTACT.resume} download data-resume>
           <Download />
-          Download Audited Resume (PDF)
+          Download Resume (PDF)
         </a>
       </div>
     </div>

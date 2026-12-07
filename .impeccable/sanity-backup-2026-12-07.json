@@ -1,0 +1,773 @@
+[
+ {
+  "_createdAt": "2026-03-16T04:04:58Z",
+  "_id": "20f7aaaf-bc88-4aa5-a125-73807ad974c9",
+  "_rev": "5Sn4HQjYTLf0KJHYKZ1XzT",
+  "_system": {
+   "base": {
+    "id": "20f7aaaf-bc88-4aa5-a125-73807ad974c9",
+    "rev": "fjpQgnBhlr4Tjc5R2FRmyj"
+   }
+  },
+  "_type": "project",
+  "_updatedAt": "2026-10-15T02:07:28Z",
+  "category": "fullstack",
+  "description": "A personal portfolio tracker for NGX (Nigerian Stock Exchange) and US equities, built with Next.js and TypeScript on the frontend and FastAPI (Python) on the backend. Track holdings, monitor live prices, view dividends, analyze performance, and manage positions, all in one place. Features a PostgreSQL database with SQLAlchemy ORM and Alembic migrations, containerized with Docker, and self-hosted on a home server exposed via Cloudflare Tunnel. Frontend deployed on Netlify with server-side API proxying",
+  "extras": [
+   "web",
+   "api"
+  ],
+  "featured": false,
+  "order": 0,
+  "repository": "https://github.com/phemmyadot/equitee",
+  "tags": [
+   "Next.js",
+   "Fast API",
+   "Python",
+   "Typescript",
+   "Tailwind CSS",
+   "Postgres DB",
+   "Plot.js",
+   "Cloud Flare Tunnel",
+   "Self-hosted",
+   "SQLAlchemy ",
+   "Alembic ",
+   "Docker "
+  ],
+  "title": "equitee"
+ },
+ {
+  "_createdAt": "2026-03-16T05:39:48Z",
+  "_id": "3b8f1ca0-2ea9-4308-b2ea-f0bd5e04154e",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "3b8f1ca0-2ea9-4308-b2ea-f0bd5e04154e",
+    "rev": "0ni6Mdk03BUXFMmvldDhWT"
+   }
+  },
+  "_type": "experience",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "bullets": [
+   "Shipped iOS and Android React Native apps to the App Store and Google Play with Firebase Cloud Messaging push notifications, deep linking, Firebase Analytics, and Sentry crash reporting",
+   "Implemented a high-availability React Native telemedicine platform serving 10,000+ users on a Node.js and Firebase serverless backend, streamlining real-time patient-to-clinician workflows",
+   "Architected and delivered web and mobile apps across 7+ enterprise engagements for ExxonMobil, Pool Corp., and Oceaneering, building Node.js, Express, and GraphQL APIs on Azure and SQL backends"
+  ],
+  "company": "Eminent Technology",
+  "current": false,
+  "endDate": "2023-07-01",
+  "location": "Houston, TX",
+  "order": 2,
+  "role": "Full Stack Developer",
+  "startDate": "2019-01-01",
+  "tags": [
+   "React Native",
+   "Node.js",
+   "Azure",
+   "Firebase",
+   "Docker",
+   "Kubernetes",
+   "SQLite",
+   "React",
+   "Angular",
+   "Vue.js",
+   "Flutter"
+  ]
+ },
+ {
+  "_createdAt": "2026-09-23T19:57:51Z",
+  "_id": "62a49fa1-0ad9-4020-9ac1-562aa8830f18",
+  "_rev": "0ni6Mdk03BUXFMmvldDHk1",
+  "_system": {
+   "base": {
+    "id": "62a49fa1-0ad9-4020-9ac1-562aa8830f18",
+    "rev": "3nToJMphNJ27efiA7UrGqy"
+   }
+  },
+  "_type": "project",
+  "_updatedAt": "2026-10-18T22:27:03Z",
+  "category": "fullstack",
+  "description": "A full-stack trading platform (Python/FastAPI + React) with a background pipeline that continuously screens 2,000+ equities and crypto assets against multiple backtested technical strategies (VCP, volatility-exhaustion, pre-breakout), surfacing quality-filtered, scored setups through a live dashboard with position tracking and push alerts.",
+  "extras": [
+   "web",
+   "api"
+  ],
+  "featured": true,
+  "order": 0,
+  "repository": "https://github.com/phemmyadot/koil",
+  "tags": [
+   "Python",
+   " FastAPI",
+   "Uvicorn",
+   "SQLite",
+   "pandas",
+   "NumPy",
+   "yfinance",
+   "Coinbase API",
+   "RAG",
+   "React",
+   "TypeScript",
+   "Vite",
+   "TanStack Query",
+   "Playwright",
+   "Vitest",
+   "Testing Library",
+   "MSW",
+   "Pine Script",
+   "Docker",
+   "GitHub Actions",
+   "Cloudflare Tunnel "
+  ],
+  "title": "Koil"
+ },
+ {
+  "_createdAt": "2026-03-30T07:40:14Z",
+  "_id": "7d19b6e5-be43-4f26-bbc9-2838f55eb23b",
+  "_rev": "3nToJMphNJ27efiA7UrHqo",
+  "_system": {
+   "base": {
+    "id": "7d19b6e5-be43-4f26-bbc9-2838f55eb23b",
+    "rev": "fjpQgnBhlr4Tjc5R2FRmyj"
+   }
+  },
+  "_type": "project",
+  "_updatedAt": "2026-10-18T22:26:45Z",
+  "category": "fullstack",
+  "description": "A full-stack grocery e-commerce platform built with Next.js and TypeScript for the customer storefront, a Vite + React admin dashboard for staff and store management, and a FastAPI Python backend with PostgreSQL. Features a full shopping experience, including product catalogue, cart, 3-step checkout with payment integration, order tracking, and loyalty points. The admin dashboard includes inventory management, order processing, shipment tracking, staff roles and performance metrics, promo codes, delivery zone configuration, and analytics. Product images are stored on Cloudflare R2. The entire stack is containerized with Docker and self-hosted via Cloudflare Tunnel.\n\nReact Native mobile apps for customers and riders are currently in development.",
+  "extras": [
+   "mobile",
+   "web",
+   "api"
+  ],
+  "featured": false,
+  "order": 1,
+  "repository": "https://github.com/phemmyadot/mamas-pantry",
+  "tags": [
+   "Next.js",
+   "TypeScript",
+   "Tailwind CSS",
+   "Vite",
+   "React",
+   " TanStack Query",
+   "FastAPI",
+   "Python",
+   "SQLAlchemy",
+   "Alembic",
+   "PostgreSQL",
+   "Docker",
+   "Cloudflare Tunnel",
+   "Cloudflare R2",
+   "Paystack",
+   "Self-hosted",
+   "React Native",
+   "Expo"
+  ],
+  "title": "Mama's Pantry"
+ },
+ {
+  "_createdAt": "2026-03-16T04:19:52Z",
+  "_id": "a1d42fe2-eb28-4cdf-a14b-d410f4b0f036",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "a1d42fe2-eb28-4cdf-a14b-d410f4b0f036",
+    "rev": "qmCb6NrAk1gWgR54exSb7b"
+   }
+  },
+  "_type": "experience",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "bullets": [
+   "Enforced HIPAA data-in-transit standards for medical-device streaming by implementing Bluetooth Low Energy (BLE) Secure Connections in a custom Swift native module for React Native on iOS",
+   "Improved the patient app and built the clinician (CRA) app in TypeScript, React Native and MobX for FlowSense, an FDA Breakthrough Device-designated hydrocephalus shunt monitor",
+   "Reached 100% unit test coverage with Jest and added Detox E2E UI automation to GitHub Actions CI, protecting releases from production regressions",
+   "Built the AWS data-processing pipeline and Cognito authentication for both apps from zero (Step Functions, Lambda, DynamoDB, S3, RBAC); authored architecture and threat-model docs"
+  ],
+  "company": "Rhaeos",
+  "current": false,
+  "endDate": "2024-06-03",
+  "location": "Evanston, IL",
+  "order": 1,
+  "role": "Mobile Application Developer (Contract)",
+  "startDate": "2023-07-03",
+  "tags": [
+   "React Native",
+   "Swift",
+   "Bluetooth LE",
+   "AWS Lambda",
+   "Python",
+   "AWS Cognito",
+   "Jest",
+   "Detox",
+   "GitHub Actions",
+   "S3",
+   "Step Functions",
+   "CloudWatch"
+  ]
+ },
+ {
+  "_createdAt": "2026-03-16T04:26:41Z",
+  "_id": "c2e7b700-55af-4ccc-8dcc-b1e6cf5975c7",
+  "_rev": "VWXvaWDagJu6vWTEQp0x5k",
+  "_system": {
+   "base": {
+    "id": "c2e7b700-55af-4ccc-8dcc-b1e6cf5975c7",
+    "rev": "mCiJ6j1PmqLVq15csbXr8H"
+   }
+  },
+  "_type": "profile",
+  "_updatedAt": "2026-11-15T21:09:51Z",
+  "achievements": [
+   {
+    "_key": "ach0a6unaru",
+    "_type": "object",
+    "evidence": "Design system adopted across 10+ apps",
+    "title": "Enterprise Architect"
+   },
+   {
+    "_key": "ach1jv9686p",
+    "_type": "object",
+    "evidence": "40-minute iOS release cycle",
+    "title": "Release Engineer"
+   },
+   {
+    "_key": "ach2c1bhb2l",
+    "_type": "object",
+    "evidence": "Clinical RAG assistant",
+    "title": "AI Engineer"
+   },
+   {
+    "_key": "ach38d0gdk1",
+    "_type": "object",
+    "evidence": "BLE secure native integration",
+    "title": "Medical Technology Engineer"
+   },
+   {
+    "_key": "ach4kb6izjl",
+    "_type": "object",
+    "evidence": "AWS and Azure production experience",
+    "title": "Cloud Engineer"
+   }
+  ],
+  "avatar": {
+   "_type": "image",
+   "asset": {
+    "_ref": "image-d322abb9f85a2ea418416658b9f24c42156b1c9e-400x400-jpg",
+    "_type": "reference"
+   }
+  },
+  "bio": [
+   "Senior Software Engineer with 8+ years delivering end-to-end React Native and React/Next.js applications across healthcare and enterprise domains. Architected a shared React Native component library adopted by 10+ production apps and 10 engineering teams, and built a RAG document assistant that reduced review time from hours to under 2 minutes per 1,000+ pages. Skilled in TypeScript, state management, offline-first architecture, production observability, testing, and release automation."
+  ],
+  "certifications": [
+   {
+    "_key": "91575db430f4",
+    "label": "AWS Certified Solutions Architect Associate (SAA-C03) | Amazon Web Services",
+    "url": "https://www.credly.com/badges/7e115afe-7927-445e-bdf1-d8b8f7f88849/linked_in_profile",
+    "year": "2024"
+   },
+   {
+    "_key": "98e57211ef95",
+    "label": "Microsoft Certified: Azure AI Cloud Developer Associate (AI-200) | Microsoft",
+    "url": "https://learn.microsoft.com/en-us/users/babafemiadojutelegan-1320/credentials/86e7517a157740b5",
+    "year": "2026"
+   }
+  ],
+  "education": [
+   {
+    "_key": "edu000000000",
+    "_type": "object",
+    "degree": "BSc. Information Technology",
+    "institution": "Accra Institute of Technology",
+    "year": "2019"
+   }
+  ],
+  "email": "babafemiadojutelegan@gmail.com",
+  "firstName": "Babafemi",
+  "github": "https://github.com/phemmyadot",
+  "hashnode": "https://blogs.babafemicodes.dev/",
+  "headline": "Senior Software Engineer | React Native | React | TypeScript",
+  "lastName": "Adojutelegan",
+  "linkedin": "https://www.linkedin.com/in/badojutelegan/",
+  "location": "Chicago, IL",
+  "openToWork": true,
+  "phone": "7736412696",
+  "resume": {
+   "_type": "file",
+   "asset": {
+    "_ref": "file-3fa46928d84895f44f5d450e37ea838798a7e637-pdf",
+    "_type": "reference"
+   }
+  },
+  "stats": [
+   {
+    "_key": "94ccb7b6e3f4",
+    "label": "Years Experience",
+    "value": "8+"
+   },
+   {
+    "_key": "0ce84b5f4971",
+    "label": "Products Shipped",
+    "value": "20+"
+   },
+   {
+    "_key": "91f159dc3bba",
+    "label": "AWS Certification",
+    "value": "1"
+   },
+   {
+    "_key": "7c769c6e673c",
+    "label": "Azure Certification",
+    "value": "1"
+   }
+  ],
+  "tagline": "Engineering Experiences. Shipping Solutions.",
+  "titles": [
+   "Senior Software Engineer",
+   "Mobile & Full-Stack Systems Architect",
+   "React Native Specialist",
+   "Cloud Infrastructure Engineer"
+  ],
+  "workStatus": "US Permanent Resident"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "experience-independent-consultant",
+  "_rev": "VWXvaWDagJu6vWTEQp1Lck",
+  "_system": {
+   "base": {
+    "id": "experience-independent-consultant",
+    "rev": "mCiJ6j1PmqLVq15csk9Fs5"
+   }
+  },
+  "_type": "experience",
+  "_updatedAt": "2026-11-15T21:21:39Z",
+  "bullets": [
+   "Secured payment flows and user data by integrating OAuth2 authentication and RESTful APIs with PCI-sensitive payment interfaces through Amazon API Gateway",
+   "Owned architecture and delivery of customer-facing Flutter and React apps for SMB clients, with Firebase and AWS Lambda serverless backends"
+  ],
+  "company": "Independent Consultant",
+  "current": false,
+  "endDate": "2019-01-01",
+  "location": "Remote",
+  "order": 3,
+  "role": "Mobile App Developer",
+  "startDate": "2018-05-01",
+  "tags": [
+   "Firebase",
+   "AWS Lambda",
+   "AWS Cognito",
+   "AWS API Gateway",
+   "GitHub Actions",
+   "Jest",
+   "React Native",
+   "Flutter"
+  ]
+ },
+ {
+  "_createdAt": "2026-03-16T05:34:15Z",
+  "_id": "fa7ceccc-8de7-4ec4-b797-bda89a5f1bf6",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "fa7ceccc-8de7-4ec4-b797-bda89a5f1bf6",
+    "rev": "qmCb6NrAk1gWgR54exSZP1"
+   }
+  },
+  "_type": "experience",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "bullets": [
+   "Eliminated data loss from network dropouts by engineering an offline-first architecture with centralized Zustand state and encrypted SQLite storage; added Maestro end-to-end (E2E) tests",
+   "Cut iOS release time from about 5 hours to about 40 minutes with Azure DevOps and Fastlane CI/CD, automating Xcode builds, Key Vault code signing, and TestFlight/Intune distribution",
+   "Lowered MTTR from about 2 hours to under 30 minutes with Grafana and Azure Application Insights dashboards tracking crashes, API failures, and performance; added Azure App Configuration feature flags",
+   "Developed a TypeScript React Native chat client for a RAG (AI) assistant designed for 5,000+ clinical research associates worldwide, streaming answers with source citations",
+   "Accelerated document verification from hours to under 2 minutes per 1,000+ pages with a PDF viewer that highlights cited passages via polygon overlays",
+   "Engineered a React Native design system for a major US insurer and drove cross-team adoption (10 teams, 10+ apps), speeding delivery for those teams"
+  ],
+  "company": "Telus Digital (formerly WillowTree)",
+  "current": false,
+  "endDate": "2026-08-01",
+  "location": "Columbus, OH",
+  "order": 0,
+  "role": "Senior Software Engineer",
+  "startDate": "2024-10-21",
+  "tags": [
+   "React Native",
+   "TypeScript",
+   "SQLite",
+   "Azure DevOps",
+   "Fastlane",
+   "Grafana",
+   "Azure Application Insights",
+   "Expo",
+   "RAG Integration"
+  ]
+ },
+ {
+  "_createdAt": "2026-10-15T01:55:07Z",
+  "_id": "project-gh-gethired",
+  "_rev": "2hJIuQnaS2jg8xVGy8N1u9",
+  "_type": "project",
+  "_updatedAt": "2026-10-15T01:55:07Z",
+  "body": [
+   {
+    "_key": "gh0",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "gh0s",
+      "_type": "span",
+      "marks": [],
+      "text": "GetHired automates the tedious half of a job search. A scheduled ingestion pipeline pulls postings from job boards and discovered ATS boards, then a title scanner decides which roles are engineering roles, using fast keyword rules first and an LLM only for ambiguous titles."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "gh1",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "gh1s",
+      "_type": "span",
+      "marks": [],
+      "text": "A matching engine parses the uploaded resume (PDF or DOCX) and scores every job against it, reporting required-skill coverage and missing skills, with a written test plan of expected score bands to keep the scoring honest. LLM calls can run against Claude or local models through LM Studio, with per-model concurrency limits tuned from load tests."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "gh2",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "gh2s",
+      "_type": "span",
+      "marks": [],
+      "text": "A FastAPI backend on PostgreSQL, Redis and APScheduler feeds a Next.js dashboard with tabs for jobs, matches, applications and resumes, plus drafted cover letters. The stack runs in Docker Compose."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   }
+  ],
+  "category": "fullstack",
+  "description": "A self-hosted job-search pipeline: it ingests postings from job boards and ATS sources, classifies roles with a hybrid rule-and-LLM scanner, scores each job against a parsed resume, drafts cover letters, and tracks applications in a Next.js dashboard.",
+  "extras": [
+   "web",
+   "api"
+  ],
+  "featured": false,
+  "metrics": [
+   "Hybrid keyword + LLM role classification",
+   "Resume-to-job match scoring",
+   "Claude or local LLMs (LM Studio)"
+  ],
+  "order": 6,
+  "repository": "https://github.com/phemmyadot/gethired",
+  "slug": {
+   "_type": "slug",
+   "current": "gethired"
+  },
+  "tags": [
+   "Python",
+   "FastAPI",
+   "SQLAlchemy",
+   "Alembic",
+   "PostgreSQL",
+   "Redis",
+   "APScheduler",
+   "Playwright",
+   "Anthropic Claude API",
+   "LM Studio",
+   "Next.js",
+   "TypeScript",
+   "Recharts",
+   "Docker"
+  ],
+  "title": "GetHired"
+ },
+ {
+  "_createdAt": "2026-10-15T01:55:07Z",
+  "_id": "project-gh-sync-retail",
+  "_rev": "0ni6Mdk03BUXFMmvldDBZZ",
+  "_system": {
+   "base": {
+    "id": "project-gh-sync-retail",
+    "rev": "2hJIuQnaS2jg8xVGy8N1u9"
+   }
+  },
+  "_type": "project",
+  "_updatedAt": "2026-10-18T22:26:25Z",
+  "body": [
+   {
+    "_key": "sr0",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "sr0s",
+      "_type": "span",
+      "marks": [],
+      "text": "Sync Retail is a cross-platform POS built as a TypeScript monorepo, with a shared package for pricing, tax, permissions and API contracts used by both client and server. Money is handled in integer cents throughout."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "sr1",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "sr1s",
+      "_type": "span",
+      "marks": [],
+      "text": "The register is offline-first. The catalog lives in IndexedDB and delta-syncs on boot, on reconnect and every 30 seconds, so search and barcode scanning work with no network. Sales that can't reach the API go into an outbox and replay later; each sale carries a client ID as an idempotency key, so retries never double-charge."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "sr2",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "sr2s",
+      "_type": "span",
+      "marks": [],
+      "text": "A customer-facing display mirrors the cart over BroadcastChannel on the same machine, or over an authenticated WebSocket relay to another device. Role-based access with PIN-verified manager overrides, a loyalty program, CSV/XLSX product import and sales reporting round it out. Windows installers are built and signed in GitHub Actions."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   }
+  ],
+  "category": "fullstack",
+  "description": "A cloud-native, offline-first point of sale: a React + Tailwind register that runs in the browser and as a Tauri desktop app, backed by an Express + Prisma API on PostgreSQL, with a dual-screen customer display, manager overrides, loyalty, spreadsheet import and reporting.",
+  "extras": [
+   "web",
+   "api"
+  ],
+  "featured": true,
+  "metrics": [
+   "Offline sales outbox with idempotent replay",
+   "Web + Tauri desktop (Windows installer)",
+   "Cross-device customer display over WebSocket"
+  ],
+  "order": 5,
+  "repository": "https://github.com/phemmyadot/sync-retail",
+  "slug": {
+   "_type": "slug",
+   "current": "sync-retail"
+  },
+  "tags": [
+   "React",
+   "TypeScript",
+   "Vite",
+   "Tailwind CSS",
+   "Tauri",
+   "Rust",
+   "Node.js",
+   "Express",
+   "Prisma",
+   "PostgreSQL",
+   "IndexedDB",
+   "WebSockets",
+   "Docker",
+   "GitHub Actions"
+  ],
+  "title": "Sync Retail"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "skills-resume-backend-cloud",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "skills-resume-backend-cloud",
+    "rev": "CgrKa0t1lAaatAGGwlTe8x"
+   }
+  },
+  "_type": "skills",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "order": 2,
+  "skills": [
+   "Node.js",
+   "Express.js",
+   "AWS Lambda",
+   "AWS S3",
+   "AWS Cognito",
+   "AWS API Gateway",
+   "Azure",
+   "Firebase",
+   "Docker",
+   "Kubernetes",
+   "RESTful APIs",
+   "AWS",
+   "Google Cloud Platform (GCP)",
+   "FastAPI",
+   "CMS",
+   "GraphQL"
+  ],
+  "title": "Backend & Cloud"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "skills-resume-build-release",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "skills-resume-build-release",
+    "rev": "CgrKa0t1lAaatAGGwlTe8x"
+   }
+  },
+  "_type": "skills",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "order": 3,
+  "skills": [
+   "Git",
+   "Fastlane",
+   "EAS (Expo Application Services)",
+   "TestFlight",
+   "GitHub Actions",
+   "CircleCI",
+   "GitLab",
+   "Cloudflare",
+   "Google Play Console",
+   "Azure DevOps",
+   "Nx Monorepo"
+  ],
+  "title": "Build & Release"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "skills-resume-data-security",
+  "_rev": "3nToJMphNJ27efiA7UtZ4i",
+  "_system": {
+   "base": {
+    "id": "skills-resume-data-security",
+    "rev": "CgrKa0t1lAaatAGGwlTe8x"
+   }
+  },
+  "_type": "skills",
+  "_updatedAt": "2026-10-18T22:35:00Z",
+  "order": 5,
+  "skills": [
+   "PostgreSQL",
+   "MongoDB",
+   "Azure Cosmos DB",
+   "SQLite",
+   "AWS Cognito",
+   "Microsoft Entra ID",
+   "OAuth2",
+   "Okta"
+  ],
+  "title": "Data & Security"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "skills-resume-languages",
+  "_rev": "3nToJMphNJ27efiA7Uu9l0",
+  "_system": {
+   "base": {
+    "id": "skills-resume-languages",
+    "rev": "CgrKa0t1lAaatAGGwlTe8x"
+   }
+  },
+  "_type": "skills",
+  "_updatedAt": "2026-10-18T22:36:55Z",
+  "order": 0,
+  "skills": [
+   "TypeScript",
+   "JavaScript",
+   "Python",
+   "SQL",
+   "Swift",
+   "Kotlin"
+  ],
+  "title": "Languages"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "skills-resume-mobile-frontend",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "skills-resume-mobile-frontend",
+    "rev": "CgrKa0t1lAaatAGGwlTe8x"
+   }
+  },
+  "_type": "skills",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "order": 1,
+  "skills": [
+   "React Native",
+   "Expo",
+   "iOS",
+   "Android",
+   "React",
+   "Next.js",
+   "Storybook",
+   "Redux",
+   "React Context",
+   "MobX",
+   "TanStack Query (React Query)",
+   "Zustand",
+   "React Native Reanimated",
+   "React Navigation",
+   "Native Modules",
+   "Figma",
+   "Electron",
+   "Tailwind CSS",
+   "HTML/CSS",
+   "Hermes",
+   "Flutter",
+   "Bluetooth Low Energy (BLE)",
+   "Push Notifications (FCM)",
+   "Deep Linking",
+   "Offline-First Architecture",
+   "Angular",
+   "Vue.js",
+   "Responsive Design",
+   "Accessibility",
+   "Design Tokens",
+   "Internationalization (i18n)"
+  ],
+  "title": "Mobile & Frontend"
+ },
+ {
+  "_createdAt": "2026-10-15T01:50:40Z",
+  "_id": "skills-resume-testing",
+  "_rev": "mCiJ6j1PmqLVq15csbXr8H",
+  "_system": {
+   "base": {
+    "id": "skills-resume-testing",
+    "rev": "0ni6Mdk03BUXFMmvldIdZx"
+   }
+  },
+  "_type": "skills",
+  "_updatedAt": "2026-11-14T20:40:34Z",
+  "order": 4,
+  "skills": [
+   "Jest",
+   "React Native Testing Library",
+   "Detox",
+   "Maestro",
+   "Automated Testing",
+   "Cypress",
+   "Playwright",
+   "Datadog",
+   "Sentry",
+   "CloudWatch",
+   "Azure Application Insights",
+   "Lighthouse",
+   "Bundle Size Analysis",
+   "Xcode Instruments",
+   "Firebase Analytics",
+   "Azure App Configuration"
+  ],
+  "title": "Testing & Observability"
+ }
+]

@@ -301,7 +301,7 @@ export function Radio() {
         {/* the terminal */}
         <form className="hg-holo rt-term is-left" onSubmit={transmit} onKeyDown={(e) => !e.metaKey && !e.ctrlKey && !["Shift", "Control", "Alt", "Meta", "Tab", "CapsLock"].includes(e.key) && sfx.key()} aria-label="Transmit a message">
           <p className="rt-prompt">
-            <span>&gt;</span> OPEN CHANNEL · looking for an engineer to build something meaningful? Let&rsquo;s talk.
+            <span>&gt;</span> OPEN CHANNEL · hiring for React Native or React? Send me a message.
           </p>
           <fieldset disabled={busy} className="rt-fields">
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />

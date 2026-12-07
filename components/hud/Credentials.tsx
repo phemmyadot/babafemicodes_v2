@@ -12,7 +12,7 @@ export function Credentials() {
 
   return (
     <section id="credentials" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-      <SectionHeader index="05" code="credentials" title="Clearances" meta="certifications · education" />
+      <SectionHeader index="05" code="credentials" title="Certifications and education" />
 
       <div className="grid gap-4 md:grid-cols-3">
         {data.credentials.map((c, i) => {

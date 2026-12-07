@@ -39,7 +39,7 @@ export function Uplink() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <HudButton variant="primary" icon={<Radio size={14} />} onClick={openContact}>
-                  Initiate transmission
+                  Send a message
                 </HudButton>
                 <HudButton variant="green" icon={<SquareTerminal size={14} />} onClick={openTerminal}>
                   Use the CLI

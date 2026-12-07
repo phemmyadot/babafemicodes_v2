@@ -30,7 +30,7 @@ export function Arsenal() {
 
   return (
     <section id="arsenal" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-      <SectionHeader index="03" code="technical arsenal" title="Loaded Modules" meta={`${total} packages resolved`} />
+      <SectionHeader index="03" code="technical arsenal" title="Loaded Modules" />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {groups.map((group, gi) => {

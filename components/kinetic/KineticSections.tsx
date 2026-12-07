@@ -127,7 +127,7 @@ export function Hero() {
             <div className="cta-row">
               <a className="btn btn-primary magnetic" href={CONTACT.resume} download data-resume>
                 <Download />
-                Download Audited Resume (PDF)
+                Download Resume (PDF)
               </a>
               <a className="btn btn-ghost magnetic" href="#modules">
                 Inspect Modules
@@ -382,11 +382,11 @@ export function Modules() {
             <p className="sec-kicker">
               <span className="idx">02</span> Selected work
             </p>
-            <h2>Mission modules</h2>
+            <h2>Projects</h2>
           </div>
           <p className="sec-note">
             Systems I&rsquo;ve designed and shipped, from trading pipelines to offline-first retail.
-            Open any module for its full dossier.
+            Open any project for details.
           </p>
         </div>
 
@@ -416,7 +416,7 @@ export function Modules() {
                 </div>
                 <div className="module-foot">
                   <span className="module-open">
-                    Open dossier
+                    Read more
                     <ArrowRight size={14} />
                   </span>
                   <span className="module-year">{module.year}</span>
@@ -447,8 +447,7 @@ export function Stack() {
             <h2>Loadout</h2>
           </div>
           <p className="sec-note">
-            Depth in mobile and design systems, with enough range to own the release pipeline and
-            the telemetry around it.
+            Mostly mobile and design systems. I also handle releases and monitoring.
           </p>
         </div>
 
@@ -485,8 +484,7 @@ export function Timeline() {
             <h2>Flight log</h2>
           </div>
           <p className="sec-note">
-            From enterprise web foundations to regulated mobile hardware, with the certifications to
-            match the architecture work.
+            Eight years, from freelance apps to medical device software.
           </p>
         </div>
 
@@ -572,7 +570,7 @@ export function Uplink() {
             <p className="sec-kicker">
               <span className="idx">05</span> Uplink
             </p>
-            <h2>Open a channel</h2>
+            <h2>Contact</h2>
             <p className="lede">
               Open to senior frontend and mobile roles.{LOCATION ? ` Based in ${LOCATION} and` : ""} available
               across US time zones.

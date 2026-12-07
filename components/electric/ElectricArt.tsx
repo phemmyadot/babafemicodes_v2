@@ -198,14 +198,6 @@ function FlowsenseVisual() {
         strokeWidth="2"
         strokeLinecap="round"
       />
-      <g fontFamily="'JetBrains Mono', monospace" fontSize="9" fill="#8F91A3" letterSpacing="1.5">
-        <text x="20" y="30">
-          SENSOR / LIVE
-        </text>
-        <text x="392" y="300">
-          BLE SECURE
-        </text>
-      </g>
     </svg>
   );
 }
@@ -255,14 +247,6 @@ function DesignSystemVisual() {
         <rect x="146" y="140" width="44" height="30" fill="none" stroke="#F1E94A" strokeWidth="2.5" />
         <path d="M190 170l10 24 6-10 11-2Z" fill="#F1E94A" stroke="#101014" strokeWidth="2" />
       </g>
-      <g fontFamily="'JetBrains Mono', monospace" fontSize="9" fill="#8F91A3" letterSpacing="1.5">
-        <text x="20" y="304">
-          TOKENS / 10 TEAMS
-        </text>
-        <text x="356" y="304">
-          STORYBOOK
-        </text>
-      </g>
     </svg>
   );
 }
@@ -309,14 +293,6 @@ function RagVisual() {
       <rect x="296" y="200" width="46" height="12" fill="#F1E94A" stroke="#101014" strokeWidth="1.5" />
       <g className="rag-scan">
         <rect x="20" y="96" width="244" height="4" fill="#57E3B4" />
-      </g>
-      <g fontFamily="'JetBrains Mono', monospace" fontSize="9" fill="#8F91A3" letterSpacing="1.5">
-        <text x="20" y="300">
-          CITATION / 04
-        </text>
-        <text x="352" y="300">
-          VERIFIED
-        </text>
       </g>
     </svg>
   );
@@ -373,14 +349,6 @@ function KoilVisual() {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-      </g>
-      <g fontFamily="'JetBrains Mono', monospace" fontSize="9" fill="#8F91A3" letterSpacing="1.5">
-        <text x="20" y="300">
-          SCREENER / 14 SIGNALS
-        </text>
-        <text x="366" y="300">
-          FASTAPI
-        </text>
       </g>
     </svg>
   );

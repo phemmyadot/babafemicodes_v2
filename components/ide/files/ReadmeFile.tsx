@@ -62,17 +62,9 @@ export function ReadmeFile({ profile, isActive }: ReadmeFileProps) {
         </div>
         <div className="code-line">
           <span className="pl">
-            - Bias toward shipping clean, maintainable software at scale
+            - I own mobile releases from build to the app stores
           </span>
         </div>
-        <div className="code-line">
-          <span className="pl">- Full ownership of mobile release cycles</span>
-        </div>
-        {profile?.certifications?.map((cert, i) => (
-          <div key={i} className="code-line">
-            <span className="pl">- {cert.label}</span>
-          </div>
-        ))}
 
         {/* ── Availability ── */}
         <div className="code-line blank" />
@@ -106,10 +98,6 @@ export function ReadmeFile({ profile, isActive }: ReadmeFileProps) {
         </div>
         <div className="code-line indent-2">
           <span className="st">&quot;Contract Work&quot;</span>
-          <span className="op">,</span>
-        </div>
-        <div className="code-line indent-2">
-          <span className="st">&quot;Interesting Side Projects&quot;</span>
         </div>
         <div className="code-line indent-1">
           <span className="op">],</span>

@@ -20,13 +20,13 @@ export const SECTIONS: Array<{ id: SectionId; index: string; label: string; shor
 
 export const PROFILE = {
   name: "Babafemi Adojutelegan",
-  role: "Senior Software Engineer",
+  role: "Senior Frontend & Mobile Engineer",
   specialization: "Frontend and Mobile Engineering",
   experience: "8+ years",
   location: "Chicago, Illinois",
   core: ["React Native", "React", "TypeScript"],
   intro: "Building scalable web and mobile experiences with React Native, React, and TypeScript.",
-  tagline: "Engineering digital experiences.",
+  tagline: "I build React Native and React apps.",
 };
 
 export const STATS = OUTCOME_STATS;
@@ -91,7 +91,7 @@ export const DISTRICTS: Array<{ id: DistrictId; name: string; color: string; x: 
   { id: "missions", name: "Launch Pad", color: "#FF9A57", x: 1820, w: 260, hint: "" },
   { id: "career", name: "Career Tower", color: "#C4A8FF", x: 2280, w: 220, hint: "" },
   { id: "achievements", name: "Trophy Hall", color: "#FFD23F", x: 2700, w: 280, hint: "Design system adopted by 10 teams. iOS releases in 40 minutes." },
-  { id: "comms", name: "Radio Tower", color: "#FF85E6", x: 3180, w: 220, hint: "Want to build something meaningful? Open a channel here." },
+  { id: "comms", name: "Radio Tower", color: "#FF85E6", x: 3180, w: 220, hint: "Hiring for React Native or React? Send me a message." },
 ];
 
 export const WORLD_W = 3600;

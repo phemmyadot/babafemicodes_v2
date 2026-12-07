@@ -17,7 +17,7 @@ export function ServiceLog() {
 
   return (
     <section id="log" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-      <SectionHeader index="04" code="service log" title="Deployment History" meta={`${data.experience.length} entries`} />
+      <SectionHeader index="04" code="service log" title="Experience" meta={`${data.experience.length} entries`} />
 
       <ol className="relative ml-2 border-l border-line sm:ml-4">
         {data.experience.map((e, i) => {

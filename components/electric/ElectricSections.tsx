@@ -165,13 +165,13 @@ function Work() {
     <section className="work" id="work">
       <div className="wrap">
         <div className="section-head">
-          <p className="sec-index">01 / Selected work</p>
+          <p className="sec-index">01 / Projects</p>
           <h2>
-            Built to be <em>felt</em>
+            Selected <em>work</em>
           </h2>
           <p className="sec-note">
             Systems I&rsquo;ve designed and shipped, from trading pipelines to offline-first retail.
-            Open any case for the full dossier.
+            Open any project for details.
           </p>
         </div>
 
@@ -202,7 +202,7 @@ function Work() {
                     type="button"
                     data-case={sheet.caseId}
                   >
-                    Open dossier
+                    Read more
                     <ArrowIcon size={14} />
                   </button>
                 </div>
@@ -241,8 +241,7 @@ function Stack() {
             The <em>loadout</em>
           </h2>
           <p className="sec-note">
-            Depth in mobile and design systems, with enough range to own the release pipeline and
-            the telemetry around it.
+            Mostly mobile and design systems. I also handle releases and monitoring.
           </p>
         </div>
 
@@ -276,8 +275,7 @@ function Log() {
             Flight <em>log</em>
           </h2>
           <p className="sec-note">
-            From enterprise web foundations to regulated mobile hardware, with the certifications
-            to match the architecture work.
+            Eight years, from freelance apps to medical device software.
           </p>
         </div>
 
@@ -357,9 +355,9 @@ function Contact() {
         <div className="contact-copy">
           <p className="sec-index">04 / Uplink</p>
           <h2>
-            Let’s make
+            Get in
             <br />
-            something <em>loud</em>
+            <em>touch</em>
           </h2>
           <p className="contact-note">
             Open to senior frontend and mobile roles.{LOCATION ? ` Based in ${LOCATION} and` : ""} available

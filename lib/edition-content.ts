@@ -38,7 +38,7 @@ export function editionContent({ settings: s, metrics, projects, skills, experie
   return {
     location: s.location ?? "",
     avatar: s.avatarUrl ?? "",
-    lede: lead(s.bio[0] ?? s.tagline ?? "", 220),
+    lede: lead(s.bio[0] ?? s.tagline ?? "", 320),
     contact: {
       email: s.email,
       phone: s.phone ? formatPhone(s.phone) : "",

@@ -349,7 +349,7 @@ export function Comms() {
       <Head index="06" title="Incoming transmission" />
       <div className="x-split">
         <section className="x-panel">
-          <p className="x-lede">Looking for an engineer to build something meaningful? Let&rsquo;s talk.</p>
+          <p className="x-lede">Hiring for React Native or React? Send me a message.</p>
           <div className="x-actions x-actions-col">
             {contact.email && (
               <a className="x-btn x-btn-primary" href={`mailto:${contact.email}`}>
